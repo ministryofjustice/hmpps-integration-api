@@ -158,7 +158,7 @@ feature-flag:
   contact-events-notifications-enabled: true
   limited-access-notifications-enabled: true
   use-probation-search-for-person-search: false
-  deduplicate-events: false
+  deduplicate-events: true
 
 authorisation:
   consumers:
