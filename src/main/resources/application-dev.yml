@@ -92,8 +92,8 @@ feature-flag:
   obo-delius-user-lao-check: true
   check-ndelius-when-no-cvl-licences: true
   # Events Config
-  enable-delete-processed-events: true
-  enable-publish-pending-events: true
+  enable-delete-processed-events: false
+  enable-publish-pending-events: false
   enable-domain-events-queue-listener: true
   person-languages-changed-notifications-enabled: true
   prisoner-base-location-changed-notifications-enabled: true
