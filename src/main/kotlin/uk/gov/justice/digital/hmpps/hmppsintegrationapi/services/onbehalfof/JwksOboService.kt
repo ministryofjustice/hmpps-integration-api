@@ -50,6 +50,7 @@ class JwksOboService(
       return jwt.payload[usernameClaim].toString()
     } catch (e: JwtException) {
       log.error("Unable to parse JWT: " + e.message)
+      keyStatus = KeyStatus.FAILED
       return null
     }
   }
