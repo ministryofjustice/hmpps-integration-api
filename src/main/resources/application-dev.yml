@@ -100,7 +100,7 @@ feature-flag:
   prisoner-merge-notifications-enabled: true
   contact-events-notifications-enabled: true
   limited-access-notifications-enabled: true
-  deduplicate-events: ture
+  deduplicate-events: true
 
 #authorisation.consumers - now defined in the configuration repository
 
