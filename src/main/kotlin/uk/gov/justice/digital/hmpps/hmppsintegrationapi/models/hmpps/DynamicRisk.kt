@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema
 
 data class DynamicRisk(
   @Schema(example = "RCCO")
-  val code: String? = null,
+  val code: RiskCode? = null,
   @Schema(example = "Child Concerns - Safeguarding concerns where a child is at risk from the offender")
   val description: String? = null,
   @Schema(example = "2022-01-01")
@@ -14,3 +14,18 @@ data class DynamicRisk(
   @Schema(example = "This is a note")
   val notes: String? = null,
 )
+
+enum class RiskCode {
+  ALSH, // Suicide/Self Harm
+  RCCO, // Child Concerns
+  RCPR, // Child Protection
+  RVAD, // Risk to Vulnerable Adult
+  STRG, // Street Gangs
+  AVIS, // ViSOR Record
+  WEAP, // Weapons
+  RLRH, // Low Risk of Serious Harm
+  RMRH, // Medium Risk of Serious Harm
+  RHRH, // High Risk of Serious Harm
+  RVRH, // Very High Risk of Serious Harm
+  INVALID, // No valid matches to request criteria
+}
