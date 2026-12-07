@@ -50,4 +50,5 @@ private val defaultRiskCodes =
     "RMRH", // Medium Risk of Serious Harm
     "RHRH", // High Risk of Serious Harm
     "RVRH", // Very High Risk of Serious Harm
+    "INVALID", // No valid matches to request criteria
   )
