@@ -93,6 +93,13 @@
       "startDate": "2019-08-24",
       "reviewDate": "2019-08-24",
       "notes": "string"
+    },
+    {
+      "code": "FAKE",
+      "description": "Fake record to be filtered",
+      "startDate": "2019-08-24",
+      "reviewDate": "2019-08-24",
+      "notes": "string"
     }
   ],
   "personStatus": [

@@ -2,6 +2,7 @@ package uk.gov.justice.digital.hmpps.hmppsintegrationapi.services
 
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.config.FeatureFlagConfig
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.extensions.RequestContext
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.gateways.NDeliusGateway
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
@@ -25,7 +26,12 @@ class GetDynamicRisksForPersonService(
     if (deliusCrn != null) {
       val allNDeliusDynamicRisks = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, requestContext)
 
-      val filteredRisks = allNDeliusDynamicRisks.data.filter { risk -> risk.code in riskCodes }
+      val filteredRisks =
+        if (requestContext?.featureFlags?.isEnabled(FeatureFlagConfig.RISK_CODE_FILTER_ENABLED) == true) {
+          allNDeliusDynamicRisks.data.filter { risk -> risk.code in riskCodes }
+        } else {
+          allNDeliusDynamicRisks.data
+        }
 
       nDeliusDynamicRisks = Response(data = filteredRisks, errors = allNDeliusDynamicRisks.errors)
     }

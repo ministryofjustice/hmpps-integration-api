@@ -121,6 +121,7 @@ feature-flag:
   obo-verify-username: false
   obo-delius-user-lao-check: false
   check-ndelius-when-no-cvl-licences: true
+  risk-code-filter-enabled: true
   # Events Config
   enable-delete-processed-events: false
   enable-publish-pending-events: false
