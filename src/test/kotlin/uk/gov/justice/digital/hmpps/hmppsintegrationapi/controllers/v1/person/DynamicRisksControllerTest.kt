@@ -27,6 +27,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.helpers.IntegrationAPIMo
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.limitedaccess.GetCaseAccess
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.Response
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApi
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApiError
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.ndelius.CaseAccess
@@ -67,14 +68,14 @@ internal class DynamicRisksControllerTest(
               data =
                 listOf(
                   DynamicRisk(
-                    code = "AVIS",
+                    code = RiskCode.AVIS,
                     description = "Subject has a ViSOR record",
                     startDate = "2023-09-08",
                     reviewDate = "2026-04-29",
                     notes = "Nothing to say",
                   ),
                   DynamicRisk(
-                    code = "RHRH",
+                    code = RiskCode.RHRH,
                     description = "High Risk of Harm",
                     startDate = "2022-09-01",
                     reviewDate = "2024-12-23",
@@ -139,14 +140,14 @@ internal class DynamicRisksControllerTest(
               data =
                 listOf(
                   DynamicRisk(
-                    code = "AVIS",
+                    code = RiskCode.AVIS,
                     description = "Subject has a ViSOR record",
                     startDate = "2023-09-08",
                     reviewDate = "2026-04-29",
                     notes = "Nothing to say",
                   ),
                   DynamicRisk(
-                    code = "RHRH",
+                    code = RiskCode.RHRH,
                     description = "High Risk of Harm",
                     startDate = "2022-09-01",
                     reviewDate = "2024-12-23",
@@ -227,7 +228,7 @@ internal class DynamicRisksControllerTest(
               data =
                 List(20) {
                   DynamicRisk(
-                    code = "XNR",
+                    code = RiskCode.RCCO,
                     description = "Not For Release",
                     startDate = "2022-08-01",
                     reviewDate = "2025-08-01",

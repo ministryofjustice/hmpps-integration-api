@@ -20,6 +20,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.gateways.NDeliusGateway
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.Person
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.Response
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApi
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApiError
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.personas.personInProbationAndNomisPersona
@@ -38,9 +39,9 @@ internal class GetDynamicRisksForPersonServiceTest(
       val nomisNumber = persona.identifiers.nomisNumber!!
       val deliusCrn = persona.identifiers.deliusCrn!!
       val person = Person(firstName = persona.firstName, lastName = persona.lastName, identifiers = persona.identifiers)
-      val dynamicRisk = DynamicRisk(code = "RCCO", description = "Child Concerns", startDate = "2010-07-07")
-      val nonMatchingDynamicRisk = DynamicRisk(code = "INVALID", description = "Invalid Dynamic Risk!", startDate = "2010-07-07")
-      val newDynamicRisk = DynamicRisk(code = "NEW", description = "New risk code that's not part of the risks filter", startDate = "2010-07-07")
+      val dynamicRisk = DynamicRisk(code = RiskCode.RCCO, description = "Child Concerns", startDate = "2010-07-07")
+      val nonMatchingDynamicRisk = DynamicRisk(code = RiskCode.INVALID, description = "Invalid Dynamic Risk!", startDate = "2010-07-07")
+      val newDynamicRisk = DynamicRisk(code = null, description = "New risk code that's not part of the risks filter", startDate = "2010-07-07")
       val dynamicRisks =
         listOf(
           dynamicRisk,

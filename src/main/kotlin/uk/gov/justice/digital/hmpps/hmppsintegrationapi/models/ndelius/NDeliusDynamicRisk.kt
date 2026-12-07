@@ -1,9 +1,10 @@
 package uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.ndelius
 
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
 
 data class NDeliusDynamicRisk(
-  val code: String? = null,
+  val code: RiskCode? = null,
   val description: String? = null,
   val startDate: String? = null,
   val reviewDate: String? = null,
