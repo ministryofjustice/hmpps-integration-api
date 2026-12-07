@@ -9,6 +9,7 @@ import org.mockito.kotlin.whenever
 import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer
 import org.springframework.test.context.ContextConfiguration
 import org.springframework.test.context.bean.override.mockito.MockitoBean
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.extensions.RequestContext.Companion.buildRequestContext
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.gateways.NDeliusGateway
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.Person
@@ -38,6 +39,7 @@ internal class GetDynamicRisksForPersonServiceTest(
           dynamicRisk,
           nonMatchingDynamicRisk,
         )
+      val requestContext = buildRequestContext("testUser")
 
       beforeEach {
         Mockito.reset(personService)
@@ -46,17 +48,17 @@ internal class GetDynamicRisksForPersonServiceTest(
         whenever(personService.execute(hmppsId = deliusCrn)).thenReturn(Response(person))
         whenever(personService.execute(hmppsId = nomisNumber)).thenReturn(Response(person))
 
-        whenever(nDeliusGateway.getDynamicRisksForPerson(deliusCrn)).thenReturn(Response(data = dynamicRisks))
+        whenever(nDeliusGateway.getDynamicRisksForPerson(deliusCrn, requestContext)).thenReturn(Response(data = dynamicRisks))
       }
 
       it("gets a person from getPersonService") {
-        getDynamicRisksForPersonService.execute(nomisNumber)
+        getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
         verify(personService, times(1)).execute(hmppsId = nomisNumber)
       }
 
       it("gets dynamic risks from NDelius using a Delius crn number") {
-        getDynamicRisksForPersonService.execute(deliusCrn)
-        verify(nDeliusGateway, times(1)).getDynamicRisksForPerson(deliusCrn)
+        getDynamicRisksForPersonService.execute(deliusCrn, requestContext)
+        verify(nDeliusGateway, times(1)).getDynamicRisksForPerson(deliusCrn, requestContext)
       }
 
       describe("when an upstream API returns an error when looking up a person by a Hmmps Id") {
@@ -78,13 +80,13 @@ internal class GetDynamicRisksForPersonServiceTest(
         }
 
         it("records upstream API errors") {
-          val response = getDynamicRisksForPersonService.execute(nomisNumber)
+          val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
           response.errors.shouldBe(errors)
         }
 
         it("does not get dynamic risks from NDelius") {
-          getDynamicRisksForPersonService.execute(nomisNumber)
-          verify(nDeliusGateway, times(0)).getDynamicRisksForPerson(id = deliusCrn)
+          getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+          verify(nDeliusGateway, times(0)).getDynamicRisksForPerson(id = deliusCrn, requestContext = requestContext)
         }
       }
 
@@ -96,19 +98,19 @@ internal class GetDynamicRisksForPersonServiceTest(
               type = UpstreamApiError.Type.ENTITY_NOT_FOUND,
             ),
           )
-        whenever(nDeliusGateway.getDynamicRisksForPerson(id = deliusCrn)).thenReturn(
+        whenever(nDeliusGateway.getDynamicRisksForPerson(id = deliusCrn, requestContext = requestContext)).thenReturn(
           Response(
             data = emptyList(),
             errors,
           ),
         )
 
-        val response = getDynamicRisksForPersonService.execute(nomisNumber)
+        val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
         response.errors.shouldBe(errors)
       }
 
       it("returns dynamic risks filtered data") {
-        val response = getDynamicRisksForPersonService.execute(nomisNumber)
+        val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
         response.data.shouldBe(dynamicRisks)
       }
     },

@@ -2,6 +2,7 @@ package uk.gov.justice.digital.hmpps.hmppsintegrationapi.services
 
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.extensions.RequestContext
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.gateways.NDeliusGateway
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.Response
@@ -11,16 +12,22 @@ class GetDynamicRisksForPersonService(
   @Autowired val nDeliusGateway: NDeliusGateway,
   @Autowired val getPersonService: GetPersonService,
 ) {
-  fun execute(hmppsId: String): Response<List<DynamicRisk>> {
+  fun execute(
+    hmppsId: String,
+    requestContext: RequestContext?,
+  ): Response<List<DynamicRisk>> {
+    val riskCodes = requestContext?.filters?.riskCodes ?: defaultRiskCodes
     val personResponse = getPersonService.execute(hmppsId = hmppsId)
     val deliusCrn = personResponse.data?.identifiers?.deliusCrn
 
     var nDeliusDynamicRisks: Response<List<DynamicRisk>> = Response(data = emptyList())
 
     if (deliusCrn != null) {
-      val allNDeliusDynamicRisks = nDeliusGateway.getDynamicRisksForPerson(deliusCrn)
+      val allNDeliusDynamicRisks = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, requestContext)
 
-      nDeliusDynamicRisks = Response(data = allNDeliusDynamicRisks.data, errors = allNDeliusDynamicRisks.errors)
+      val filteredRisks = allNDeliusDynamicRisks.data.filter { risk -> risk.code in riskCodes }
+
+      nDeliusDynamicRisks = Response(data = filteredRisks, errors = allNDeliusDynamicRisks.errors)
     }
 
     return Response(
@@ -29,3 +36,18 @@ class GetDynamicRisksForPersonService(
     )
   }
 }
+
+private val defaultRiskCodes =
+  listOf(
+    "ALSH", // Suicide/Self Harm
+    "RCCO", // Child Concerns
+    "RCPR", // Child Protection
+    "RVAD", // Risk to Vulnerable Adult
+    "STRG", // Street Gangs
+    "AVIS", // ViSOR Record
+    "WEAP", // Weapons
+    "RLRH", // Low Risk of Serious Harm
+    "RMRH", // Medium Risk of Serious Harm
+    "RHRH", // High Risk of Serious Harm
+    "RVRH", // Very High Risk of Serious Harm
+  )

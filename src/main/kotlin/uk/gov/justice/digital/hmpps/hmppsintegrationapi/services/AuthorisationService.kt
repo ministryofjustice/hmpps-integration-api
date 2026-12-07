@@ -160,7 +160,14 @@ class AuthorisationService(
           .mapNotNull { it.filters?.alertCodes },
       )
 
-    return if (allNull(caseNotes, prisons, mappaCategories, alertCodes, supervisionStatuses)) {
+    val riskCodes =
+      getDistinctValuesIfNotWildcarded(
+        allRoles
+          .filter { it.filters?.hasRiskCodes() == true }
+          .mapNotNull { it.filters?.riskCodes },
+      )
+
+    return if (allNull(caseNotes, prisons, mappaCategories, alertCodes, supervisionStatuses, riskCodes)) {
       ConsumerFilters.Companion.NO_FILTERS
     } else {
       ConsumerFilters(
@@ -169,6 +176,7 @@ class AuthorisationService(
         mappaCategories,
         alertCodes,
         supervisionStatuses,
+        riskCodes,
       )
     }
   }

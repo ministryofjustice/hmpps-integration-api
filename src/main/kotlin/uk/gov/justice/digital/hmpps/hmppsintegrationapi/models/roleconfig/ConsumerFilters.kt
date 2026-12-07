@@ -9,6 +9,7 @@ data class ConsumerFilters(
   val mappaCategories: List<Any>? = null,
   val alertCodes: List<String>? = null,
   val supervisionStatuses: List<String>? = null,
+  val riskCodes: List<String>? = null,
 ) {
   companion object {
     val NO_FILTERS = null
@@ -29,6 +30,8 @@ data class ConsumerFilters(
     fun hasPrisonAccess(filters: ConsumerFilters?): Boolean = filters?.supervisionStatuses == null || filters.hasPrisons()
 
     fun hasProbationAccess(filters: ConsumerFilters?): Boolean = filters?.supervisionStatuses == null || filters.hasProbation()
+
+    fun riskCodes(filters: ConsumerFilters?) = filters?.riskCodes ?: emptyList()
   }
 
   fun matchesPrison(prisonId: String?): Boolean = matchesFilterList(prisons, prisonId)
@@ -69,4 +72,6 @@ data class ConsumerFilters(
   fun canAccessPrisons() = !hasSupervisionStatusesFilter() || hasPrisons()
 
   fun canAccessProbation() = !hasSupervisionStatusesFilter() || hasProbation()
+
+  fun hasRiskCodes(): Boolean = this.riskCodes != null
 }
