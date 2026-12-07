@@ -46,16 +46,16 @@ class GetDynamicRisksForPersonService(
 
 private val defaultRiskCodes =
   listOf(
-    RiskCode.ALSH, // Suicide/Self Harm
-    RiskCode.RCCO, // Child Concerns
-    RiskCode.RCPR, // Child Protection
-    RiskCode.RVAD, // Risk to Vulnerable Adult
-    RiskCode.STRG, // Street Gangs
-    RiskCode.AVIS, // ViSOR Record
-    RiskCode.WEAP, // Weapons
-    RiskCode.RLRH, // Low Risk of Serious Harm
-    RiskCode.RMRH, // Medium Risk of Serious Harm
-    RiskCode.RHRH, // High Risk of Serious Harm
-    RiskCode.RVRH, // Very High Risk of Serious Harm
-    RiskCode.INVALID, // No valid matches to request criteria
+    RiskCode.ALSH.toString(),
+    RiskCode.RCCO.toString(),
+    RiskCode.RCPR.toString(),
+    RiskCode.RVAD.toString(),
+    RiskCode.STRG.toString(),
+    RiskCode.AVIS.toString(),
+    RiskCode.WEAP.toString(),
+    RiskCode.RLRH.toString(),
+    RiskCode.RMRH.toString(),
+    RiskCode.RHRH.toString(),
+    RiskCode.RVRH.toString(),
+    RiskCode.INVALID.toString(),
   )
