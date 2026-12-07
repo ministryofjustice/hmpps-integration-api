@@ -41,7 +41,7 @@ class SupervisionsTest :
                       courtAppearances = listOf(NDeliusCourtAppearance(date = "2010-07-07T00:00:00+01:00", court = "London Magistrates Court")),
                     ),
                   ),
-                dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO, description = "Child stuff", startDate = "2010-07-07")),
+                dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO.toString(), description = "Child stuff", startDate = "2010-07-07")),
                 personStatus = listOf(NDeliusPersonStatus()),
               )
 
@@ -101,7 +101,7 @@ class SupervisionsTest :
                       courtAppearances = listOf(NDeliusCourtAppearance(date = "2009-07-07T00:00:00+01:00", court = "London Magistrates Court")),
                     ),
                   ),
-                dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO, description = "Child stuff", startDate = "2010-07-07")),
+                dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO.toString(), description = "Child stuff", startDate = "2010-07-07")),
                 personStatus = listOf(NDeliusPersonStatus()),
               )
 
@@ -147,7 +147,7 @@ class SupervisionsTest :
                       courtAppearances = listOf(NDeliusCourtAppearance(date = "2009-07-07T00:00:00+01:00", court = "London Magistrates Court")),
                     ),
                   ),
-                dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO, description = "Child stuff", startDate = "2010-07-07")),
+                dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO.toString(), description = "Child stuff", startDate = "2010-07-07")),
                 personStatus = listOf(NDeliusPersonStatus()),
               )
 
@@ -197,7 +197,7 @@ class SupervisionsTest :
                       courtAppearances = listOf(NDeliusCourtAppearance(date = "2010-07-07T00:00:00+01:00", court = "London Magistrates Court")),
                     ),
                   ),
-                dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO, description = "Child stuff", startDate = "2010-07-07")),
+                dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO.toString(), description = "Child stuff", startDate = "2010-07-07")),
                 personStatus = listOf(NDeliusPersonStatus()),
               )
 
@@ -258,7 +258,7 @@ class SupervisionsTest :
                     ),
                 ),
               ),
-              dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO, description = "Child stuff", startDate = "2010-07-07")),
+              dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO.toString(), description = "Child stuff", startDate = "2010-07-07")),
               personStatus = listOf(NDeliusPersonStatus()),
             )
 
@@ -303,7 +303,7 @@ class SupervisionsTest :
               listOf(
                 NDeliusSupervision(),
               ),
-              dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO, description = "Child stuff", startDate = "2010-07-07")),
+              dynamicRisks = listOf(NDeliusDynamicRisk(code = RiskCode.RCCO.toString(), description = "Child stuff", startDate = "2010-07-07")),
               personStatus = listOf(NDeliusPersonStatus()),
             )
 
@@ -335,7 +335,7 @@ class SupervisionsTest :
               dynamicRisks =
                 listOf(
                   NDeliusDynamicRisk(
-                    code = RiskCode.RCCO,
+                    code = RiskCode.RCCO.toString(),
                     description = "Child Concerns",
                     startDate = "2020-01-02",
                     reviewDate = "2025-04-04",
