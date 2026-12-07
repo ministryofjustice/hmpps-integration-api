@@ -1,5 +1,6 @@
 package uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.roleconfig
 
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.dsl.MappaCategory
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.dsl.SupervisionStatus
 
@@ -31,7 +32,7 @@ data class ConsumerFilters(
 
     fun hasProbationAccess(filters: ConsumerFilters?): Boolean = filters?.supervisionStatuses == null || filters.hasProbation()
 
-    fun riskCodes(filters: ConsumerFilters?) = filters?.riskCodes ?: emptyList()
+    fun riskCodes(filters: ConsumerFilters?) = filters?.riskCodes ?: defaultRiskCodes
   }
 
   fun matchesPrison(prisonId: String?): Boolean = matchesFilterList(prisons, prisonId)
@@ -75,3 +76,19 @@ data class ConsumerFilters(
 
   fun hasRiskCodes(): Boolean = this.riskCodes != null
 }
+
+private val defaultRiskCodes =
+  listOf(
+    RiskCode.ALSH.toString(),
+    RiskCode.RCCO.toString(),
+    RiskCode.RCPR.toString(),
+    RiskCode.RVAD.toString(),
+    RiskCode.STRG.toString(),
+    RiskCode.AVIS.toString(),
+    RiskCode.WEAP.toString(),
+    RiskCode.RLRH.toString(),
+    RiskCode.RMRH.toString(),
+    RiskCode.RHRH.toString(),
+    RiskCode.RVRH.toString(),
+    RiskCode.INVALID.toString(),
+  )

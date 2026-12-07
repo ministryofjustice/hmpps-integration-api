@@ -7,7 +7,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.extensions.RequestContex
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.gateways.NDeliusGateway
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.Response
-import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.roleconfig.ConsumerFilters
 
 @Service
 class GetDynamicRisksForPersonService(
@@ -18,7 +18,7 @@ class GetDynamicRisksForPersonService(
     hmppsId: String,
     requestContext: RequestContext?,
   ): Response<List<DynamicRisk>> {
-    val riskCodes = requestContext?.filters?.riskCodes ?: defaultRiskCodes
+    val riskCodes = ConsumerFilters.riskCodes(requestContext?.filters)
     val personResponse = getPersonService.execute(hmppsId = hmppsId)
     val deliusCrn = personResponse.data?.identifiers?.deliusCrn
 
@@ -29,7 +29,7 @@ class GetDynamicRisksForPersonService(
 
       val filteredRisks =
         if (requestContext?.featureFlags?.isEnabled(FeatureFlagConfig.RISK_CODE_FILTER_ENABLED) == true) {
-          allNDeliusDynamicRisks.data.filter { risk -> risk.code.toString() in riskCodes }
+          allNDeliusDynamicRisks.data.filter { risk -> riskCodes.contains(risk.code.toString()) }
         } else {
           allNDeliusDynamicRisks.data
         }
@@ -43,19 +43,3 @@ class GetDynamicRisksForPersonService(
     )
   }
 }
-
-private val defaultRiskCodes =
-  listOf(
-    RiskCode.ALSH.toString(),
-    RiskCode.RCCO.toString(),
-    RiskCode.RCPR.toString(),
-    RiskCode.RVAD.toString(),
-    RiskCode.STRG.toString(),
-    RiskCode.AVIS.toString(),
-    RiskCode.WEAP.toString(),
-    RiskCode.RLRH.toString(),
-    RiskCode.RMRH.toString(),
-    RiskCode.RHRH.toString(),
-    RiskCode.RVRH.toString(),
-    RiskCode.INVALID.toString(),
-  )

@@ -125,12 +125,12 @@ internal class GetDynamicRisksForPersonServiceTest(
         response.data.shouldContain(nonMatchingDynamicRisk)
       }
 
-      it("dose not return dynamic risks filtered data with new risk code and feature flag is enabled") {
+      it("does not return dynamic risks filtered data with new risk code and feature flag is enabled") {
         val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
         response.data.shouldNotContain(newDynamicRisk)
       }
 
-      it("dose return dynamic risks filtered data with new risk code and feature flag is disabled") {
+      it("does return dynamic risks filtered data with new risk code and feature flag is disabled") {
         val features = FeatureFlagConfig(mapOf(RISK_CODE_FILTER_ENABLED to false))
         val requestContext = buildRequestContext("testUser", featureFlags = features)
         val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
