@@ -5,12 +5,16 @@ import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
 import org.mockito.Mockito
+import org.mockito.kotlin.any
+import org.mockito.kotlin.eq
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer
 import org.springframework.test.context.ContextConfiguration
 import org.springframework.test.context.bean.override.mockito.MockitoBean
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.config.FeatureFlagConfig
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.config.FeatureFlagConfig.Companion.RISK_CODE_FILTER_ENABLED
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.extensions.RequestContext.Companion.buildRequestContext
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.gateways.NDeliusGateway
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
@@ -43,7 +47,8 @@ internal class GetDynamicRisksForPersonServiceTest(
           nonMatchingDynamicRisk,
           newDynamicRisk,
         )
-      val requestContext = buildRequestContext("testUser")
+      val features = FeatureFlagConfig(mapOf(RISK_CODE_FILTER_ENABLED to true))
+      val requestContext = buildRequestContext("testUser", featureFlags = features)
 
       beforeEach {
         Mockito.reset(personService)
@@ -52,7 +57,7 @@ internal class GetDynamicRisksForPersonServiceTest(
         whenever(personService.execute(hmppsId = deliusCrn)).thenReturn(Response(person))
         whenever(personService.execute(hmppsId = nomisNumber)).thenReturn(Response(person))
 
-        whenever(nDeliusGateway.getDynamicRisksForPerson(deliusCrn, requestContext)).thenReturn(Response(data = dynamicRisks))
+        whenever(nDeliusGateway.getDynamicRisksForPerson(eq(deliusCrn), any())).thenReturn(Response(data = dynamicRisks))
       }
 
       it("gets a person from getPersonService") {
@@ -119,9 +124,16 @@ internal class GetDynamicRisksForPersonServiceTest(
         response.data.shouldContain(nonMatchingDynamicRisk)
       }
 
-      it("dose not return dynamic risks filtered data with new risk code") {
+      it("dose not return dynamic risks filtered data with new risk code and feature flag is enabled") {
         val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
         response.data.shouldNotContain(newDynamicRisk)
+      }
+
+      it("dose return dynamic risks filtered data with new risk code and feature flag is disabled") {
+        val features = FeatureFlagConfig(mapOf(RISK_CODE_FILTER_ENABLED to false))
+        val requestContext = buildRequestContext("testUser", featureFlags = features)
+        val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+        response.data.shouldContain(newDynamicRisk)
       }
     },
   )
