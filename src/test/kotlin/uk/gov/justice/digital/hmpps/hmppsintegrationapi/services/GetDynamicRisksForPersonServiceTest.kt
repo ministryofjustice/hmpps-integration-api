@@ -1,6 +1,8 @@
 package uk.gov.justice.digital.hmpps.hmppsintegrationapi.services
 
 import io.kotest.core.spec.style.DescribeSpec
+import io.kotest.matchers.collections.shouldContain
+import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
 import org.mockito.Mockito
 import org.mockito.kotlin.times
@@ -34,10 +36,12 @@ internal class GetDynamicRisksForPersonServiceTest(
       val person = Person(firstName = persona.firstName, lastName = persona.lastName, identifiers = persona.identifiers)
       val dynamicRisk = DynamicRisk(code = "RCCO", description = "Child Concerns", startDate = "2010-07-07")
       val nonMatchingDynamicRisk = DynamicRisk(code = "INVALID", description = "Invalid Dynamic Risk!", startDate = "2010-07-07")
+      val newDynamicRisk = DynamicRisk(code = "NEW", description = "New risk code that's not part of the risks filter", startDate = "2010-07-07")
       val dynamicRisks =
         listOf(
           dynamicRisk,
           nonMatchingDynamicRisk,
+          newDynamicRisk,
         )
       val requestContext = buildRequestContext("testUser")
 
@@ -111,7 +115,13 @@ internal class GetDynamicRisksForPersonServiceTest(
 
       it("returns dynamic risks filtered data") {
         val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
-        response.data.shouldBe(dynamicRisks)
+        response.data.shouldContain(dynamicRisk)
+        response.data.shouldContain(nonMatchingDynamicRisk)
+      }
+
+      it("dose not return dynamic risks filtered data with new risk code") {
+        val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+        response.data.shouldNotContain(newDynamicRisk)
       }
     },
   )

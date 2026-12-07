@@ -103,7 +103,7 @@ internal class DynamicRisksControllerTest(
         it("gets the dynamic risks for a person with the matching ID") {
           mockMvc.performAuthorisedWithCN(path, "consumer-with-lao-redactions")
 
-          verify(getDynamicRisksForPersonService, VerificationModeFactory.times(1)).execute(hmppsId, null)
+          verify(getDynamicRisksForPersonService, VerificationModeFactory.times(1)).execute(eq(hmppsId), any())
         }
 
         it("returns the dynamic risks for a person with the matching ID") {
@@ -134,7 +134,7 @@ internal class DynamicRisksControllerTest(
         it("returns the redacted dynamic risks for a person with the matching identifier") {
 
           whenever(getCaseAccess.getAccessFor(laoRedactCrn)).thenReturn(CaseAccess(laoRedactCrn, true, true, "Exclusion Message", "Restriction Message"))
-          whenever(getDynamicRisksForPersonService.execute(laoRedactCrn, null)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(laoRedactCrn), any())).thenReturn(
             Response(
               data =
                 listOf(
@@ -191,7 +191,7 @@ internal class DynamicRisksControllerTest(
           val hmppsIdForPersonWithNoDynamicRisks = "A1234AA"
           val dynamicRisksPath = "/v1/persons/$hmppsIdForPersonWithNoDynamicRisks/risks/dynamic"
 
-          whenever(getDynamicRisksForPersonService.execute(hmppsIdForPersonWithNoDynamicRisks, null)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsIdForPersonWithNoDynamicRisks), any())).thenReturn(
             Response(
               data = emptyList(),
             ),
@@ -203,7 +203,7 @@ internal class DynamicRisksControllerTest(
         }
 
         it("returns a 404 NOT FOUND status code when person isn't found in the upstream API") {
-          whenever(getDynamicRisksForPersonService.execute(hmppsId, null)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsId), any())).thenReturn(
             Response(
               data = emptyList(),
               errors =
@@ -222,7 +222,7 @@ internal class DynamicRisksControllerTest(
         }
 
         it("returns paginated results") {
-          whenever(getDynamicRisksForPersonService.execute(hmppsId, null)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsId), any())).thenReturn(
             Response(
               data =
                 List(20) {
@@ -244,7 +244,7 @@ internal class DynamicRisksControllerTest(
         }
 
         it("fails with the appropriate error when an upstream service is down") {
-          whenever(getDynamicRisksForPersonService.execute(hmppsId, null)).doThrow(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsId), any())).doThrow(
             WebClientResponseException(500, "MockError", null, null, null, null),
           )
 
