@@ -154,6 +154,24 @@ class AlertCodesBuilder {
   }
 }
 
+class RiskCodesBuilder {
+  var content: MutableList<String>? = null
+
+  operator fun String.unaryMinus() {
+    if (content == null) {
+      content = mutableListOf()
+    }
+    content?.add(this)
+  }
+
+  operator fun List<String>.unaryMinus() {
+    if (content == null) {
+      content = mutableListOf()
+    }
+    content?.addAll(this)
+  }
+}
+
 class MappaCategoriesBuilder {
   var content: MutableList<Any>? = null
 
@@ -182,6 +200,7 @@ class FiltersBuilder {
   private var mappaCategories: MutableList<Any>? = null
   private var alertCodes: MutableList<String>? = null
   private var supervisionStatus: MutableList<String>? = null
+  private var riskCodes: MutableList<String>? = null
 
   fun build(): ConsumerFilters = ConsumerFilters(prisons, caseNotes, mappaCategories, alertCodes, supervisionStatus)
 
@@ -227,6 +246,15 @@ class FiltersBuilder {
         alertCodes = mutableListOf()
       }
       alertCodes?.addAll(it)
+    }
+  }
+
+  fun riskCodes(init: RiskCodesBuilder.() -> Unit) {
+    RiskCodesBuilder().apply(init).content?.let {
+      if (riskCodes == null) {
+        riskCodes = mutableListOf()
+      }
+      riskCodes?.addAll(it)
     }
   }
 }

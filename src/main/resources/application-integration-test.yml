@@ -148,6 +148,7 @@ feature-flag:
   obo-verify-username: true
   obo-delius-user-lao-check: true
   check-ndelius-when-no-cvl-licences: true
+  risk-code-filter-enabled: true
   # Events Config
   enable-delete-processed-events: true
   enable-publish-pending-events: true
@@ -308,6 +309,11 @@ authorisation:
       roles:
         - "all-endpoints"
       allowLao: true
+    consumer-with-risk-codes:
+      roles: "all-endpoints"
+      filters:
+        risk-codes:
+          - "RVRH"
 
   certificate-revocation-list:
     - 01:7b:eb:77:06:db:11:f5:2e:b6:f7:37:7b:a9:e0:e4:84:c5:2c:a3

@@ -8,6 +8,7 @@ import org.mockito.Mockito
 import org.mockito.internal.verification.VerificationModeFactory
 import org.mockito.kotlin.any
 import org.mockito.kotlin.doThrow
+import org.mockito.kotlin.eq
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
@@ -26,6 +27,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.helpers.IntegrationAPIMo
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.limitedaccess.GetCaseAccess
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.Response
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApi
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApiError
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.ndelius.CaseAccess
@@ -61,19 +63,19 @@ internal class DynamicRisksControllerTest(
           Mockito.reset(telemetryService)
           whenever(getCaseAccess.getAccessFor(any())).thenReturn(CaseAccess(laoOkCrn, false, false, "", ""))
           whenever(getCaseAccess.getAccessFor("R754321")).thenReturn(null)
-          whenever(getDynamicRisksForPersonService.execute(hmppsId)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsId), any())).thenReturn(
             Response(
               data =
                 listOf(
                   DynamicRisk(
-                    code = "AVIS",
+                    code = RiskCode.AVIS,
                     description = "Subject has a ViSOR record",
                     startDate = "2023-09-08",
                     reviewDate = "2026-04-29",
                     notes = "Nothing to say",
                   ),
                   DynamicRisk(
-                    code = "RHRH",
+                    code = RiskCode.RHRH,
                     description = "High Risk of Harm",
                     startDate = "2022-09-01",
                     reviewDate = "2024-12-23",
@@ -102,7 +104,7 @@ internal class DynamicRisksControllerTest(
         it("gets the dynamic risks for a person with the matching ID") {
           mockMvc.performAuthorisedWithCN(path, "consumer-with-lao-redactions")
 
-          verify(getDynamicRisksForPersonService, VerificationModeFactory.times(1)).execute(hmppsId)
+          verify(getDynamicRisksForPersonService, VerificationModeFactory.times(1)).execute(eq(hmppsId), any())
         }
 
         it("returns the dynamic risks for a person with the matching ID") {
@@ -133,19 +135,19 @@ internal class DynamicRisksControllerTest(
         it("returns the redacted dynamic risks for a person with the matching identifier") {
 
           whenever(getCaseAccess.getAccessFor(laoRedactCrn)).thenReturn(CaseAccess(laoRedactCrn, true, true, "Exclusion Message", "Restriction Message"))
-          whenever(getDynamicRisksForPersonService.execute(laoRedactCrn)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(laoRedactCrn), any())).thenReturn(
             Response(
               data =
                 listOf(
                   DynamicRisk(
-                    code = "AVIS",
+                    code = RiskCode.AVIS,
                     description = "Subject has a ViSOR record",
                     startDate = "2023-09-08",
                     reviewDate = "2026-04-29",
                     notes = "Nothing to say",
                   ),
                   DynamicRisk(
-                    code = "RHRH",
+                    code = RiskCode.RHRH,
                     description = "High Risk of Harm",
                     startDate = "2022-09-01",
                     reviewDate = "2024-12-23",
@@ -190,7 +192,7 @@ internal class DynamicRisksControllerTest(
           val hmppsIdForPersonWithNoDynamicRisks = "A1234AA"
           val dynamicRisksPath = "/v1/persons/$hmppsIdForPersonWithNoDynamicRisks/risks/dynamic"
 
-          whenever(getDynamicRisksForPersonService.execute(hmppsIdForPersonWithNoDynamicRisks)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsIdForPersonWithNoDynamicRisks), any())).thenReturn(
             Response(
               data = emptyList(),
             ),
@@ -202,7 +204,7 @@ internal class DynamicRisksControllerTest(
         }
 
         it("returns a 404 NOT FOUND status code when person isn't found in the upstream API") {
-          whenever(getDynamicRisksForPersonService.execute(hmppsId)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsId), any())).thenReturn(
             Response(
               data = emptyList(),
               errors =
@@ -221,12 +223,12 @@ internal class DynamicRisksControllerTest(
         }
 
         it("returns paginated results") {
-          whenever(getDynamicRisksForPersonService.execute(hmppsId)).thenReturn(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsId), any())).thenReturn(
             Response(
               data =
                 List(20) {
                   DynamicRisk(
-                    code = "XNR",
+                    code = RiskCode.RCCO,
                     description = "Not For Release",
                     startDate = "2022-08-01",
                     reviewDate = "2025-08-01",
@@ -243,7 +245,7 @@ internal class DynamicRisksControllerTest(
         }
 
         it("fails with the appropriate error when an upstream service is down") {
-          whenever(getDynamicRisksForPersonService.execute(hmppsId)).doThrow(
+          whenever(getDynamicRisksForPersonService.execute(eq(hmppsId), any())).doThrow(
             WebClientResponseException(500, "MockError", null, null, null, null),
           )
 

@@ -45,6 +45,7 @@ data class FeatureFlagConfig(
     const val OBO_VERIFY_USERNAME = "obo-verify-username"
     const val OBO_DELIUS_USER_LAO_CHECK = "obo-delius-user-lao-check"
     const val CHECK_NDELIUS_WHEN_NO_CVL_LICENCES = "check-ndelius-when-no-cvl-licences"
+    const val RISK_CODE_FILTER_ENABLED = "risk-code-filter-enabled"
 
     // Events feature flags
     const val ENABLE_DELETE_PROCESSED_EVENTS = "enable-delete-processed-events"

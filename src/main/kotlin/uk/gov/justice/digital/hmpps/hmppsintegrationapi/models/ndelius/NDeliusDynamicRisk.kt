@@ -1,6 +1,7 @@
 package uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.ndelius
 
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
 
 data class NDeliusDynamicRisk(
   val code: String? = null,
@@ -11,10 +12,17 @@ data class NDeliusDynamicRisk(
 ) {
   fun toDynamicRisk(): DynamicRisk =
     DynamicRisk(
-      code = this.code,
+      code = stringToRiskCode(this.code),
       description = this.description,
       startDate = this.startDate,
       reviewDate = this.reviewDate,
       notes = this.notes,
     )
+
+  fun stringToRiskCode(code: String?): RiskCode? =
+    try {
+      code?.let { enumValueOf<RiskCode>(it) }
+    } catch (_: IllegalArgumentException) {
+      null
+    }
 }

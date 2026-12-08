@@ -91,6 +91,7 @@ feature-flag:
   obo-verify-username: false # Disabling required for smoke test
   obo-delius-user-lao-check: true
   check-ndelius-when-no-cvl-licences: true
+  risk-code-filter-enabled: true
   # Events Config
   enable-delete-processed-events: true
   enable-publish-pending-events: true

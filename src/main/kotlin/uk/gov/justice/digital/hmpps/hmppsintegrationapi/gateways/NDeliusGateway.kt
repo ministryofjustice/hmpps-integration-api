@@ -109,12 +109,15 @@ class NDeliusGateway(
     }
   }
 
-  fun getDynamicRisksForPerson(id: String): Response<List<DynamicRisk>> {
+  fun getDynamicRisksForPerson(
+    id: String,
+    requestContext: RequestContext?,
+  ): Response<List<DynamicRisk>> {
     val result =
       webClient.request<NDeliusSupervisions>(
         HttpMethod.GET,
         "/case/$id/supervisions",
-        authenticationHeader(),
+        authenticationHeader(requestContext),
         UpstreamApi.NDELIUS,
       )
 

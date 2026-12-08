@@ -18,6 +18,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.gateways.NDeliusGateway
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.mockservers.ApiMockServer
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.mockservers.HmppsAuthMockServer
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.DynamicRisk
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApi
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApiError
 import java.io.File
@@ -54,18 +55,18 @@ class GetDynamicRisksForPersonTest(
       }
 
       it("authenticates using HMPPS Auth with credentials") {
-        nDeliusGateway.getDynamicRisksForPerson(deliusCrn)
+        nDeliusGateway.getDynamicRisksForPerson(deliusCrn, null)
 
         verify(hmppsAuthGateway, VerificationModeFactory.times(1)).getClientToken("nDelius")
       }
 
       it("returns dynamic risks for the matching CRN") {
-        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn)
+        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, null)
 
         response.data.shouldBe(
           listOf(
             DynamicRisk(
-              code = "RCCO",
+              code = RiskCode.RCCO,
               description = "Child protection issues",
               startDate = "2018-07-27",
               reviewDate = "2026-03-20",
@@ -89,7 +90,7 @@ class GetDynamicRisksForPersonTest(
           """,
         )
 
-        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn)
+        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, null)
 
         response.data.shouldBe(emptyList())
       }
@@ -97,7 +98,7 @@ class GetDynamicRisksForPersonTest(
       it("returns an error when 404 Not Found is returned because no person is found") {
         nDeliusApiMockServer.stubForGet(path, "", HttpStatus.NOT_FOUND)
 
-        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn)
+        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, null)
 
         response.errors.shouldHaveSize(1)
         response.errors
