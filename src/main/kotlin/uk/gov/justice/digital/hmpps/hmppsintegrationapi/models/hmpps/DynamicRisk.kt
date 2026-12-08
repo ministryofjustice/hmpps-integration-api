@@ -27,6 +27,6 @@ enum class RiskCode {
   RMRH, // Medium Risk of Serious Harm
   RHRH, // High Risk of Serious Harm
   RVRH, // Very High Risk of Serious Harm
-  CSE, // Child Sexual Exploitation
+  CSEP, // Child Sexual Exploitation
   INVALID, // No valid matches to request criteria
 }

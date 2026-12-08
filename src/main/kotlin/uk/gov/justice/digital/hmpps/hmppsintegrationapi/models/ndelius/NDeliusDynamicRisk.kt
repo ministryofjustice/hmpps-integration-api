@@ -12,10 +12,17 @@ data class NDeliusDynamicRisk(
 ) {
   fun toDynamicRisk(): DynamicRisk =
     DynamicRisk(
-      code = this.code?.let { enumValueOf<RiskCode>(it) },
+      code = stringToRiskCode(this.code),
       description = this.description,
       startDate = this.startDate,
       reviewDate = this.reviewDate,
       notes = this.notes,
     )
+
+  fun stringToRiskCode(code: String?): RiskCode? =
+    try {
+      code?.let { enumValueOf<RiskCode>(it) }
+    } catch (_: IllegalArgumentException) {
+      null
+    }
 }
