@@ -108,6 +108,8 @@ generic-service:
       CTRLO_QUEUE_NAME: "sqs_name"
       CTRLO_QUEUE_ARN: "sqs_arn"
       CTRLO_FILTER_POLICY_SECRET_ID: "ctrlo_filter_policy_secret_id"
+    returns-events-sns-topic:
+      EM_NOTIFICATION_EVENTS_TOPIC_ARN: "topic_arn"
 
   allowlist:
     unrestricted: "0.0.0.0/0"

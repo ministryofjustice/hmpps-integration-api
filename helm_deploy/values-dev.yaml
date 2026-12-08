@@ -56,8 +56,6 @@ generic-service:
     event-unilink-queue:
       UNILINK_QUEUE_NAME: "sqs_name"
       UNILINK_QUEUE_ARN: "sqs_arn"
-    returns-events-sns-topic:
-      EM_NOTIFICATION_EVENTS_TOPIC_ARN: "topic_arn"
     event-phonehub-queue:
       PHONEHUB_QUEUE_NAME: "sqs_name"
       PHONEHUB_QUEUE_ARN: "sqs_arn"
