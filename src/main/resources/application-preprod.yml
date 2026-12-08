@@ -95,15 +95,15 @@ feature-flag:
   check-ndelius-when-no-cvl-licences: true
   risk-code-filter-enabled: false
   # Events Config
-  enable-delete-processed-events: false
-  enable-publish-pending-events: false
+  enable-delete-processed-events: true
+  enable-publish-pending-events: true
   enable-domain-events-queue-listener: true
   person-languages-changed-notifications-enabled: true
   prisoner-base-location-changed-notifications-enabled: true
   prisoner-merge-notifications-enabled: false
   contact-events-notifications-enabled: false
   limited-access-notifications-enabled: true
-  deduplicate-events: false
+  deduplicate-events: true
 
 #authorisation.consumers - now defined in the configuration repository
 
