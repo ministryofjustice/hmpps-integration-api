@@ -27,6 +27,13 @@ enum class RiskCode {
   RMRH, // Medium Risk of Serious Harm
   RHRH, // High Risk of Serious Harm
   RVRH, // Very High Risk of Serious Harm
+  ASFO, // Subject to SFO review/investigation
+  WRSM, // Outstanding warrant or summons
+  RCHD, // Risk to Children
+  REG15, // Risk to Known Adult
+  REG16, // Risk to Prisoner
+  REG17, // Risk to Public
+  AV2S, // Risk to Staff
   CSEP, // Child Sexual Exploitation
   INVALID, // No valid matches to request criteria
 }
