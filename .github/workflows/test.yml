@@ -75,7 +75,7 @@ jobs:
             build/kover
             build/reports/tests
       - name: Publish Test Report
-        uses: ctrf-io/github-test-reporter@c2e2997afb89a9a515d83121ce7499e272630446
+        uses: ctrf-io/github-test-reporter@15e755e3b91ecb55ad8f58428be50691d30d4c41
         with:
           report-path: './build/test-results/unitTest/*.xml'
           use-suite-name: true
@@ -124,7 +124,7 @@ jobs:
             build/reports/tests
             build/kover
       - name: Publish Test Report
-        uses: ctrf-io/github-test-reporter@c2e2997afb89a9a515d83121ce7499e272630446
+        uses: ctrf-io/github-test-reporter@15e755e3b91ecb55ad8f58428be50691d30d4c41
         with:
           report-path: './build/test-results/integrationTest/*.xml'
           use-suite-name: true
