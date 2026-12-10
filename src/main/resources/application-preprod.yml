@@ -68,7 +68,7 @@ services:
 
 feature-flag:
   # API Config
-  case-status-update-enabled: false
+  case-status-update-enabled: true
   course-completion-event-enabled: false
   use-active-alerts-endpoint: false
   use-contact-events-endpoint: false
