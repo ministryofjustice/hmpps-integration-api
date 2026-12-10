@@ -33,5 +33,8 @@ val mojProbationCaseProposalV2 =
       riskCodes {
         -"CSEP"
       }
+      supervisionStatuses {
+        -"PROBATION"
+      }
     }
   }
