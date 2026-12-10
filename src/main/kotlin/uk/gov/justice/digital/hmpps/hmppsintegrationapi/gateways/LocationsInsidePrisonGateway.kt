@@ -10,6 +10,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.extensions.WebClientWrap
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.Response
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApi
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.locationsInsidePrison.LIPLocation
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.locationsInsidePrison.LIPPrisonerLocation
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.locationsInsidePrison.LIPResidentialHierarchyItem
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.locationsInsidePrison.LIPResidentialSummary
 
@@ -93,6 +94,33 @@ class LocationsInsidePrisonGateway(
       webClient.requestList<LIPResidentialHierarchyItem>(
         HttpMethod.GET,
         "/locations/prison/$prisonId/residential-hierarchy" + if (includeInactive) "?includeInactive=true" else "",
+        authenticationHeader(requestContext),
+        UpstreamApi.LOCATIONS_INSIDE_PRISON,
+        badRequestAsError = true,
+      )
+
+    return when (result) {
+      is WebClientWrapperResponse.Success -> {
+        Response(data = result.data)
+      }
+
+      is WebClientWrapperResponse.Error -> {
+        Response(
+          data = null,
+          errors = result.errors,
+        )
+      }
+    }
+  }
+
+  fun getPrisonerLocation(
+    prisonId: String,
+    requestContext: RequestContext?,
+  ): Response<LIPPrisonerLocation?> {
+    val result =
+      webClient.request<LIPPrisonerLocation>(
+        HttpMethod.GET,
+        "/prisoner-locations/prisoner/$prisonId",
         authenticationHeader(requestContext),
         UpstreamApi.LOCATIONS_INSIDE_PRISON,
         badRequestAsError = true,
