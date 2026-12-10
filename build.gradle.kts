@@ -3,8 +3,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
-  kotlin("plugin.spring") version "2.4.21"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.3"
+  kotlin("plugin.spring") version "2.5.0"
   id("dev.detekt") version "2.0.0-alpha.6"
   id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
@@ -33,8 +33,8 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-jdbc")
   runtimeOnly("org.springframework.boot:spring-boot-starter-flyway")
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
-  implementation("io.sentry:sentry-spring-boot-4-starter:8.66.0")
-  implementation("io.sentry:sentry-logback:8.66.0")
+  implementation("io.sentry:sentry-spring-boot-4-starter:8.67.0")
+  implementation("io.sentry:sentry-logback:8.67.0")
   implementation("org.springframework.data:spring-data-jdbc")
   implementation("org.springframework.data:spring-data-commons")
   implementation("org.springframework:spring-aop")
@@ -54,7 +54,7 @@ dependencies {
   implementation("io.jsonwebtoken:jjwt-api:0.13.0")
   implementation("com.jayway.jsonpath:json-path:3.0.0")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
-  implementation("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21")
+  implementation("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0")
 
   testImplementation("org.springframework.boot:spring-boot-starter-test")
   testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -64,8 +64,8 @@ dependencies {
   testImplementation("io.kotest:kotest-extensions-spring:6.2.7")
   add("koverCli", "org.jetbrains.kotlinx:kover-cli:0.9.11")
   testImplementation("org.wiremock:wiremock-standalone:3.13.2")
-  testImplementation("org.mockito:mockito-core:5.24.0")
-  testImplementation("org.awaitility:awaitility-kotlin:4.3.0")
+  testImplementation("org.mockito:mockito-core:5.25.0")
+  testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
   testImplementation("com.atlassian.oai:swagger-request-validator-wiremock:2.46.1") {
     // Exclude WireMock artifacts
     exclude(group = "com.github.tomakehurst", module = "wiremock")
@@ -78,13 +78,13 @@ dependencies {
   }
   // Explicitly add all necessary Jetty and Servlet dependencies
   testImplementation("javax.servlet:javax.servlet-api:4.0.1")
-  testImplementation("org.eclipse.jetty:jetty-util:12.1.15")
-  testImplementation("org.eclipse.jetty:jetty-server:12.1.15")
-  testImplementation("org.eclipse.jetty:jetty-http:12.1.15")
-  testImplementation("org.eclipse.jetty:jetty-io:12.1.15")
+  testImplementation("org.eclipse.jetty:jetty-util:12.1.16")
+  testImplementation("org.eclipse.jetty:jetty-server:12.1.16")
+  testImplementation("org.eclipse.jetty:jetty-http:12.1.16")
+  testImplementation("org.eclipse.jetty:jetty-io:12.1.16")
   annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
   testImplementation(kotlin("test"))
-  testImplementation("io.mockk:mockk:1.14.12")
+  testImplementation("io.mockk:mockk:1.14.13")
   testImplementation("net.javacrumbs.json-unit:json-unit-assertj:6.4.1")
 }
 
