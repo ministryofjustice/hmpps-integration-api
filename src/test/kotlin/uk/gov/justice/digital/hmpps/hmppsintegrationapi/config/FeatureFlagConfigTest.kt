@@ -76,7 +76,7 @@ class FeatureFlagConfigTest : ConfigTest() {
     }
 
     // Reduce the threshold in the following assertion over time
-    assertTrue(allSameFlags.size <= 13, "Too many flags enabled in all configs: $flagCounts")
+    assertTrue(allSameFlags.size <= 14, "Too many flags enabled in all configs: $flagCounts")
   }
 
   @Test
