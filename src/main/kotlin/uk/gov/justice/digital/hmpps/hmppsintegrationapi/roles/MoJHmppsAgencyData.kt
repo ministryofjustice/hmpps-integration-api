@@ -5,6 +5,8 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.dsl.role
 val mojHmppsAgencyData =
   role("moj-hmpps-agency-data") {
     permissions {
+      -"/v2/persons"
+      -"/v2/persons/{hmppsId}"
       -"/v1/hmpps/id/nomis-number/{nomisNumber}"
       -"/v1/persons/{hmppsId}"
       -"/v1/persons/{hmppsId}/access-limitations"
