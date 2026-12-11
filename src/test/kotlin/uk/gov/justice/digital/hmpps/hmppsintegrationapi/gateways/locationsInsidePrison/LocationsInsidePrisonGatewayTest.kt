@@ -518,11 +518,11 @@ class LocationsInsidePrisonGatewayTest(
         }
       }
       describe("getPrisonerLocation") {
-        val prisonId = "G6333VK"
-        val path = "/prisoner-locations/prisoner/$prisonId"
+        val prisonerId = "G6333VK"
+        val path = "/prisoner-locations/prisoner/$prisonerId"
 
         it("authenticates using HMPPS Auth with credentials") {
-          locationsInsidePrisonGateway.getPrisonerLocation(prisonId, requestContext = requestContext)
+          locationsInsidePrisonGateway.getPrisonerLocation(prisonerId, requestContext = requestContext)
 
           verify(hmppsAuthGateway, times(1)).getClientToken("LOCATIONS-INSIDE-PRISON", requestContext)
         }
@@ -535,7 +535,7 @@ class LocationsInsidePrisonGatewayTest(
             ).readText(),
           )
 
-          val result = locationsInsidePrisonGateway.getPrisonerLocation(prisonId, requestContext = requestContext)
+          val result = locationsInsidePrisonGateway.getPrisonerLocation(prisonerId, requestContext = requestContext)
           result.data.shouldNotBeNull()
           result.data.prisonerNumber.shouldBe("A1234AA")
           result.data.prisonId.shouldBe("BWI")
@@ -553,7 +553,7 @@ class LocationsInsidePrisonGatewayTest(
             HttpStatus.BAD_REQUEST,
           )
 
-          val result = locationsInsidePrisonGateway.getPrisonerLocation(prisonId, requestContext = requestContext)
+          val result = locationsInsidePrisonGateway.getPrisonerLocation(prisonerId, requestContext = requestContext)
           result.data.shouldBe(null)
           result.errors.shouldBe(listOf(UpstreamApiError(UpstreamApi.LOCATIONS_INSIDE_PRISON, UpstreamApiError.Type.BAD_REQUEST)))
         }
