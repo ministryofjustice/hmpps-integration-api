@@ -1,6 +1,9 @@
 package uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles
 
 import org.assertj.core.api.Assertions.assertThat
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.RiskCode
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.roleconfig.ConsumerFilters.Companion.riskCodes
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.roleconfig.defaultRiskCodes
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.roleconfig.roleConstants
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.roleconfig.roles
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.dsl.MappaCategory
@@ -58,5 +61,15 @@ class RolesTest {
   fun `ext-prisons-escort-custody has a null prison filter`() {
     assertThat(roles["ext-prisons-escort-custody"]?.filters?.hasPrisonFilter()).isNotEqualTo(true)
     assertThat(roles["ext-prisons-escort-custody"]?.filters?.prisons).isNull()
+  }
+
+  @Test
+  fun `moj-probation-case-proposal-v2 has a riskCodes filter of CSEP`() {
+    assertThat(riskCodes(roles["moj-probation-case-proposal-v2"]?.filters)).isEqualTo(listOf(RiskCode.CSEP.name))
+  }
+
+  @Test
+  fun `ext-probation-police-intelligence risk codes are the default list`() {
+    assertThat(riskCodes(roles["ext-probation-police-intelligence"]?.filters)).isEqualTo(defaultRiskCodes)
   }
 }
