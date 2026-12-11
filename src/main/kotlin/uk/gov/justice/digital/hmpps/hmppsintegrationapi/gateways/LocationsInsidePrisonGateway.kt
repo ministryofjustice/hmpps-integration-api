@@ -114,13 +114,13 @@ class LocationsInsidePrisonGateway(
   }
 
   fun getPrisonerLocation(
-    prisonId: String,
+    prisonerId: String,
     requestContext: RequestContext?,
   ): Response<LIPPrisonerLocation?> {
     val result =
       webClient.request<LIPPrisonerLocation>(
         HttpMethod.GET,
-        "/prisoner-locations/prisoner/$prisonId",
+        "/prisoner-locations/prisoner/$prisonerId",
         authenticationHeader(requestContext),
         UpstreamApi.LOCATIONS_INSIDE_PRISON,
         badRequestAsError = true,
