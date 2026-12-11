@@ -77,7 +77,7 @@ data class ConsumerFilters(
   fun hasRiskCodes(): Boolean = this.riskCodes != null
 }
 
-private val defaultRiskCodes =
+val defaultRiskCodes =
   listOf(
     RiskCode.ALSH.name,
     RiskCode.RCCO.name,

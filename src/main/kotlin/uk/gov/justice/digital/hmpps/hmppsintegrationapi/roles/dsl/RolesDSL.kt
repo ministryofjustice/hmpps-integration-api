@@ -202,7 +202,7 @@ class FiltersBuilder {
   private var supervisionStatus: MutableList<String>? = null
   private var riskCodes: MutableList<String>? = null
 
-  fun build(): ConsumerFilters = ConsumerFilters(prisons, caseNotes, mappaCategories, alertCodes, supervisionStatus)
+  fun build(): ConsumerFilters = ConsumerFilters(prisons, caseNotes, mappaCategories, alertCodes, supervisionStatus, riskCodes)
 
   fun supervisionStatuses(init: SupervisionStatusBuilder.() -> Unit) {
     SupervisionStatusBuilder().apply(init).content?.let {
