@@ -29,6 +29,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.mojPrisonsPrisoner
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.mojPrisonsPrisonerImage
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.mojPrisonsWarrantReceipt
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.mojProbationCaseProposal
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.mojProbationCaseProposalV2
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.mojProbationRiskManagement
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.referenceDataOnly
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.roles.statusOnly
@@ -183,6 +184,7 @@ val roles =
     extPrisonContactManagement,
     extPrisonsCourseCompletion,
     mojProbationCaseProposal,
+    mojProbationCaseProposalV2,
     mojPrisonsPrisonerImage,
     extPrisonsEscortCustody,
     mojHmppsPersonLookup,
