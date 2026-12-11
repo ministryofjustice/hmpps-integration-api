@@ -19,6 +19,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.mockservers.ApiMockServe
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.mockservers.HmppsAuthMockServer
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApi
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps.UpstreamApiError
+import java.io.File
 
 @ActiveProfiles("test")
 @ContextConfiguration(
@@ -512,6 +513,47 @@ class LocationsInsidePrisonGatewayTest(
           )
 
           val result = locationsInsidePrisonGateway.getResidentialHierarchy(prisonId, requestContext = requestContext)
+          result.data.shouldBe(null)
+          result.errors.shouldBe(listOf(UpstreamApiError(UpstreamApi.LOCATIONS_INSIDE_PRISON, UpstreamApiError.Type.BAD_REQUEST)))
+        }
+      }
+      describe("getPrisonerLocation") {
+        val prisonerId = "G6333VK"
+        val path = "/prisoner-locations/prisoner/$prisonerId"
+
+        it("authenticates using HMPPS Auth with credentials") {
+          locationsInsidePrisonGateway.getPrisonerLocation(prisonerId, requestContext = requestContext)
+
+          verify(hmppsAuthGateway, times(1)).getClientToken("LOCATIONS-INSIDE-PRISON", requestContext)
+        }
+
+        it("should get prisoner location") {
+          locationsInsidePrisonApiMockServer.stubForGet(
+            path,
+            File(
+              "src/test/kotlin/uk/gov/justice/digital/hmpps/hmppsintegrationapi/gateways/locationsInsidePrison/fixtures/PrisonerLocation.json",
+            ).readText(),
+          )
+
+          val result = locationsInsidePrisonGateway.getPrisonerLocation(prisonerId, requestContext = requestContext)
+          result.data.shouldNotBeNull()
+          result.data.prisonerNumber.shouldBe("A1234AA")
+          result.data.prisonId.shouldBe("BWI")
+          result.data.inOutStatus.shouldBe("IN")
+          result.data.cellLocation.shouldBe("B-A1-104")
+          result.data.locationId.shouldBe("de91dfa7-821f-4552-a427-bf2f32eafeb0")
+          result.data.locationKey.shouldBe("BWI-B-A1-104")
+          result.data.locationType.shouldBe("CELL")
+        }
+
+        it("should return bad request if bad request thrown") {
+          locationsInsidePrisonApiMockServer.stubForGet(
+            path,
+            "",
+            HttpStatus.BAD_REQUEST,
+          )
+
+          val result = locationsInsidePrisonGateway.getPrisonerLocation(prisonerId, requestContext = requestContext)
           result.data.shouldBe(null)
           result.errors.shouldBe(listOf(UpstreamApiError(UpstreamApi.LOCATIONS_INSIDE_PRISON, UpstreamApiError.Type.BAD_REQUEST)))
         }

@@ -1,0 +1,9 @@
+{
+  "prisonerNumber": "A1234AA",
+  "prisonId": "BWI",
+  "inOutStatus": "IN",
+  "cellLocation": "B-A1-104",
+  "locationId": "de91dfa7-821f-4552-a427-bf2f32eafeb0",
+  "locationKey": "BWI-B-A1-104",
+  "locationType": "CELL"
+}
