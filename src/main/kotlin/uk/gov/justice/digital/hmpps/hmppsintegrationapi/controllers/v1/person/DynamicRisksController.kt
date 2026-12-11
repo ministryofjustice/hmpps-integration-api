@@ -34,7 +34,7 @@ class DynamicRisksController(
   @Operation(
     summary = "Returns dynamic risks associated with a person.",
     description =
-      "Returns the following dynamic risks if applicable for an offender </br>" +
+      "Can return the following dynamic risks if applicable for an offender by default </br>" +
         "- Suicide/Self Harm (ALSH) </br>" +
         "- Child Concerns (RCCO) </br>" +
         "- Child Protection (RCPR) </br>" +
@@ -45,7 +45,17 @@ class DynamicRisksController(
         "- Low Risk of Serious Harm (RLRH) </br>" +
         "- Medium Risk of Serious Harm (RMRH) </br>" +
         "- High Risk of Serious Harm (RHRH) </br>" +
-        "- Very High Risk of Serious Harm (RVRH) </br>",
+        "- Very High Risk of Serious Harm (RVRH) </br>" +
+        "- Subject to SFO review/investigation (ASFO) </br>" +
+        "- Outstanding warrant or summons (WRSM) </br>" +
+        "- Risk to Children (RCHD) </br>" +
+        "- Risk to Known Adult (REG15) </br>" +
+        "- Risk to Prisoner (REG16) </br>" +
+        "- Risk to Public (REG17) </br>" +
+        "- Risk to Staff (AV2S) </br></br>" +
+        "A consumers role can be configured to return a subset of these default risks.</br></br>" +
+        "A consumers role can also be configured to return the following further risks.</br>" +
+        "- Child Sexual Exploitation (CSEP) </br></br>",
     responses = [
       ApiResponse(responseCode = "200", useReturnTypeSchema = true, description = "Successfully found dynamic risks for a person with the provided HMPPS ID."),
       ApiResponse(responseCode = "404", content = [Content(schema = Schema(ref = "#/components/schemas/PersonNotFound"))]),
