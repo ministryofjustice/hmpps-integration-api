@@ -60,6 +60,7 @@ internal class PersonResponsibleOfficerControllerTest(
             PrisonOffenderManager(
               forename = "Paul",
               surname = "Reds",
+              email = "test@test.com",
               prison = Prison(code = "PrisonCode1"),
             ),
           ),
@@ -113,6 +114,7 @@ internal class PersonResponsibleOfficerControllerTest(
                 "prisonOffenderManager": {
                     "forename": "Paul",
                     "surname": "Reds",
+                    "email": "test@test.com",
                     "prison": {
                         "code": "PrisonCode1"
                     }
