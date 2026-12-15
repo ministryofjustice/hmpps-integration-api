@@ -56,7 +56,7 @@ class DynamicRisksController(
     @Parameter(description = "HMPPS identifier", example = "A1234AA") @PathVariable hmppsId: String,
     @Parameter(description = "The page number (starting from 1)", schema = Schema(minimum = "1")) @RequestParam(required = false, defaultValue = "1", name = "page") page: Int,
     @Parameter(description = "The maximum number of results for a page", schema = Schema(minimum = "1")) @RequestParam(required = false, defaultValue = "10", name = "perPage") perPage: Int,
-    @Parameter(description = "Whether to return the risk levels associated with the risk.") @RequestParam(required = false, defaultValue = "false", name = "includeLevel") includeLevel: Boolean,
+    @Parameter(description = "Whether to return the level associated with the risk.") @RequestParam(required = false, defaultValue = "false", name = "includeLevel") includeLevel: Boolean,
     @RequestAttribute requestContext: RequestContext?,
   ): PaginatedResponse<DynamicRisk> {
     val response = getDynamicRisksForPersonService.execute(hmppsId, includeLevel, requestContext)
