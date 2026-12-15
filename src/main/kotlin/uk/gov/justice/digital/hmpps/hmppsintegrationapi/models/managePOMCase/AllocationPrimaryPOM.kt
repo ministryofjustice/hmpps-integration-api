@@ -11,6 +11,7 @@ data class AllocationPrimaryPOM(
     PrisonOffenderManager(
       forename = this.manager.forename,
       surname = this.manager.surname,
+      email = this.manager.email,
       prison =
         Prison(
           code = this.prison.code,

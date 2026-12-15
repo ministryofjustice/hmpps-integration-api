@@ -4,4 +4,5 @@ data class AllocationManager(
   val code: Int? = null,
   val forename: String? = null,
   val surname: String? = null,
+  val email: String? = null,
 )

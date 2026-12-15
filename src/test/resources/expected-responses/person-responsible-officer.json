@@ -3,6 +3,7 @@
     "prisonOffenderManager": {
       "forename": "Joe",
       "surname": "Bloggs",
+      "email": "joe.bloggs@test.com",
       "prison": {
         "code": "MDI"
       }

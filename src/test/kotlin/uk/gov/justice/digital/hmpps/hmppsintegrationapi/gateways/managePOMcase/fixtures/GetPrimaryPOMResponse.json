@@ -2,7 +2,8 @@
   "manager": {
     "code": 123,
     "forename": "Joe",
-    "surname": "Bloggs"
+    "surname": "Bloggs",
+    "email": "joe.bloggs@test.com"
   },
   "prison": {
     "code": "MDI"
