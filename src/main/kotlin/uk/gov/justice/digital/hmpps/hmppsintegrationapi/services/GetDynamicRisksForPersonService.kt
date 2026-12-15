@@ -16,6 +16,7 @@ class GetDynamicRisksForPersonService(
 ) {
   fun execute(
     hmppsId: String,
+    includeLevel: Boolean,
     requestContext: RequestContext?,
   ): Response<List<DynamicRisk>> {
     val riskCodes = ConsumerFilters.riskCodes(requestContext?.filters)
@@ -25,7 +26,7 @@ class GetDynamicRisksForPersonService(
     var nDeliusDynamicRisks: Response<List<DynamicRisk>> = Response(data = emptyList())
 
     if (deliusCrn != null) {
-      val allNDeliusDynamicRisks = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, requestContext)
+      val allNDeliusDynamicRisks = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, includeLevel, requestContext)
 
       val filteredRisks =
         if (requestContext?.featureFlags?.isEnabled(FeatureFlagConfig.RISK_CODE_FILTER_ENABLED) == true) {

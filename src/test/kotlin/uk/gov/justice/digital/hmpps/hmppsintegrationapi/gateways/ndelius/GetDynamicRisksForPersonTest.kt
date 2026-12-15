@@ -55,13 +55,13 @@ class GetDynamicRisksForPersonTest(
       }
 
       it("authenticates using HMPPS Auth with credentials") {
-        nDeliusGateway.getDynamicRisksForPerson(deliusCrn, null)
+        nDeliusGateway.getDynamicRisksForPerson(deliusCrn, false, null)
 
         verify(hmppsAuthGateway, VerificationModeFactory.times(1)).getClientToken("nDelius")
       }
 
       it("returns dynamic risks for the matching CRN") {
-        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, null)
+        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, false, null)
 
         response.data.shouldBe(
           listOf(
@@ -90,7 +90,7 @@ class GetDynamicRisksForPersonTest(
           """,
         )
 
-        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, null)
+        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, false, null)
 
         response.data.shouldBe(emptyList())
       }
@@ -98,7 +98,7 @@ class GetDynamicRisksForPersonTest(
       it("returns an error when 404 Not Found is returned because no person is found") {
         nDeliusApiMockServer.stubForGet(path, "", HttpStatus.NOT_FOUND)
 
-        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, null)
+        val response = nDeliusGateway.getDynamicRisksForPerson(deliusCrn, false, null)
 
         response.errors.shouldHaveSize(1)
         response.errors
