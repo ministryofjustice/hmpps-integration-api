@@ -1,8 +1,14 @@
 package uk.gov.justice.digital.hmpps.hmppsintegrationapi.models.hmpps
 
+import com.fasterxml.jackson.annotation.JsonInclude
 import io.swagger.v3.oas.annotations.media.Schema
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 data class DynamicRisk(
+  @Schema(example = "RSKH")
+  val level: String? = null,
+  @Schema(example = "High")
+  val levelDescription: String? = null,
   @Schema(example = "RCCO")
   val code: RiskCode? = null,
   @Schema(example = "Child Concerns - Safeguarding concerns where a child is at risk from the offender")

@@ -58,17 +58,17 @@ internal class GetDynamicRisksForPersonServiceTest(
         whenever(personService.execute(hmppsId = deliusCrn)).thenReturn(Response(person))
         whenever(personService.execute(hmppsId = nomisNumber)).thenReturn(Response(person))
 
-        whenever(nDeliusGateway.getDynamicRisksForPerson(eq(deliusCrn), any())).thenReturn(Response(data = dynamicRisks))
+        whenever(nDeliusGateway.getDynamicRisksForPerson(eq(deliusCrn), any(), any())).thenReturn(Response(data = dynamicRisks))
       }
 
       it("gets a person from getPersonService") {
-        getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+        getDynamicRisksForPersonService.execute(nomisNumber, false, requestContext)
         verify(personService, times(1)).execute(hmppsId = nomisNumber)
       }
 
       it("gets dynamic risks from NDelius using a Delius crn number") {
-        getDynamicRisksForPersonService.execute(deliusCrn, requestContext)
-        verify(nDeliusGateway, times(1)).getDynamicRisksForPerson(deliusCrn, requestContext)
+        getDynamicRisksForPersonService.execute(deliusCrn, false, requestContext)
+        verify(nDeliusGateway, times(1)).getDynamicRisksForPerson(deliusCrn, false, requestContext)
       }
 
       describe("when an upstream API returns an error when looking up a person by a Hmmps Id") {
@@ -90,13 +90,13 @@ internal class GetDynamicRisksForPersonServiceTest(
         }
 
         it("records upstream API errors") {
-          val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+          val response = getDynamicRisksForPersonService.execute(nomisNumber, false, requestContext)
           response.errors.shouldBe(errors)
         }
 
         it("does not get dynamic risks from NDelius") {
-          getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
-          verify(nDeliusGateway, times(0)).getDynamicRisksForPerson(id = deliusCrn, requestContext = requestContext)
+          getDynamicRisksForPersonService.execute(nomisNumber, false, requestContext)
+          verify(nDeliusGateway, times(0)).getDynamicRisksForPerson(id = deliusCrn, includeLevel = false, requestContext = requestContext)
         }
       }
 
@@ -108,32 +108,32 @@ internal class GetDynamicRisksForPersonServiceTest(
               type = UpstreamApiError.Type.ENTITY_NOT_FOUND,
             ),
           )
-        whenever(nDeliusGateway.getDynamicRisksForPerson(id = deliusCrn, requestContext = requestContext)).thenReturn(
+        whenever(nDeliusGateway.getDynamicRisksForPerson(id = deliusCrn, includeLevel = false, requestContext = requestContext)).thenReturn(
           Response(
             data = emptyList(),
             errors,
           ),
         )
 
-        val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+        val response = getDynamicRisksForPersonService.execute(nomisNumber, false, requestContext)
         response.errors.shouldBe(errors)
       }
 
       it("returns dynamic risks filtered data") {
-        val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+        val response = getDynamicRisksForPersonService.execute(nomisNumber, false, requestContext)
         response.data.shouldContain(dynamicRisk)
         response.data.shouldContain(nonMatchingDynamicRisk)
       }
 
       it("does not return dynamic risks filtered data with new risk code and feature flag is enabled") {
-        val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+        val response = getDynamicRisksForPersonService.execute(nomisNumber, false, requestContext)
         response.data.shouldNotContain(newDynamicRisk)
       }
 
       it("does return dynamic risks filtered data with new risk code and feature flag is disabled") {
         val features = FeatureFlagConfig(mapOf(RISK_CODE_FILTER_ENABLED to false))
         val requestContext = buildRequestContext("testUser", featureFlags = features)
-        val response = getDynamicRisksForPersonService.execute(nomisNumber, requestContext)
+        val response = getDynamicRisksForPersonService.execute(nomisNumber, false, requestContext)
         response.data.shouldContain(newDynamicRisk)
       }
     },

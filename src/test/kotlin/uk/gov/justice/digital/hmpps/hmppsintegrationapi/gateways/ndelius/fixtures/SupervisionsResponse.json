@@ -88,6 +88,8 @@
   ],
   "dynamicRisks": [
     {
+      "level": "L",
+      "levelDescription": "Low",
       "code": "RCCO",
       "description": "Child Concerns",
       "startDate": "2019-08-24",
@@ -95,6 +97,8 @@
       "notes": "string"
     },
     {
+      "level": "L",
+      "levelDescription": "Low",
       "code": "RVRH",
       "description": "RVRH Risk code",
       "startDate": "2019-08-24",

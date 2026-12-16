@@ -51,4 +51,11 @@ class RisksIntegrationTest : IntegrationTestBase() {
       .andExpect(status().isOk)
       .andExpect(content().json(getExpectedResponse("person-risk-dynamic-filtered.json"), JsonCompareMode.STRICT))
   }
+
+  @Test
+  fun `risk levels are returned when requested`() {
+    callApiWithCN("$basePath/$crn/risks/dynamic?includeLevel=true", "consumer-with-risk-codes")
+      .andExpect(status().isOk)
+      .andExpect(content().json(getExpectedResponse("person-risk-dynamic-filtered-with-levels.json"), JsonCompareMode.STRICT))
+  }
 }

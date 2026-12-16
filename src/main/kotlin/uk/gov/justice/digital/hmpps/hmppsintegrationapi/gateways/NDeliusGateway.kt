@@ -111,6 +111,7 @@ class NDeliusGateway(
 
   fun getDynamicRisksForPerson(
     id: String,
+    includeLevel: Boolean,
     requestContext: RequestContext?,
   ): Response<List<DynamicRisk>> {
     val result =
@@ -123,7 +124,7 @@ class NDeliusGateway(
 
     return when (result) {
       is WebClientWrapperResponse.Success -> {
-        Response(data = result.data.dynamicRisks.map { it.toDynamicRisk() })
+        Response(data = result.data.dynamicRisks.map { it.toDynamicRisk(includeLevel) })
       }
 
       is WebClientWrapperResponse.Error -> {

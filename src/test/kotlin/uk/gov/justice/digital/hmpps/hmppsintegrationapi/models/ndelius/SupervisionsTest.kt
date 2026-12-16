@@ -345,7 +345,7 @@ class SupervisionsTest :
               personStatus = listOf(NDeliusPersonStatus()),
             )
 
-          supervisions.dynamicRisks.first().toDynamicRisk().shouldBe(
+          supervisions.dynamicRisks.first().toDynamicRisk(false).shouldBe(
             DynamicRisk(
               code = RiskCode.RCCO,
               description = "Child Concerns",
