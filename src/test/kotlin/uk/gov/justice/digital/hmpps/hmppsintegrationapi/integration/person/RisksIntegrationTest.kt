@@ -53,14 +53,7 @@ class RisksIntegrationTest : IntegrationTestBase() {
   }
 
   @Test
-  fun `risk levels are redacted (removed) for ext-probation-police-intelligence role `() {
-    callApiWithCN("$basePath/$crn/risks/dynamic?includeLevel=true", "ext-probation-police-intelligence")
-      .andExpect(status().isOk)
-      .andExpect(content().json(getExpectedResponse("person-risk-dynamic-text-redacted.json"), JsonCompareMode.STRICT))
-  }
-
-  @Test
-  fun `risk levels are returned for roles without redactions `() {
+  fun `risk levels are returned when requested`() {
     callApiWithCN("$basePath/$crn/risks/dynamic?includeLevel=true", "consumer-with-risk-codes")
       .andExpect(status().isOk)
       .andExpect(content().json(getExpectedResponse("person-risk-dynamic-filtered-with-levels.json"), JsonCompareMode.STRICT))

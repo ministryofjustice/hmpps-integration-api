@@ -1,7 +1,6 @@
 package uk.gov.justice.digital.hmpps.hmppsintegrationapi.redaction.policies
 
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.redaction.RedactionType.MASK
-import uk.gov.justice.digital.hmpps.hmppsintegrationapi.redaction.RedactionType.REMOVE
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.redaction.redactionPolicy
 
 val risksTextRedactions =
@@ -23,8 +22,6 @@ val risksTextRedactions =
           -("$..riskIncreaseFactors" to MASK)
           -("$..riskMitigationFactors" to MASK)
           -("$..notes" to MASK)
-          -("$..level" to REMOVE)
-          -("$..levelDescription" to REMOVE)
         }
       }
     }
