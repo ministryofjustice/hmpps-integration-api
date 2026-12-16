@@ -5,9 +5,9 @@ import io.swagger.v3.oas.annotations.media.Schema
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class DynamicRisk(
-  @Schema(example = "L")
+  @Schema(example = "RSKH")
   val level: String? = null,
-  @Schema(example = "Low")
+  @Schema(example = "High")
   val levelDescription: String? = null,
   @Schema(example = "RCCO")
   val code: RiskCode? = null,
