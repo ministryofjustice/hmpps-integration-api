@@ -10,6 +10,7 @@ val extHmppsSeriousHarm =
       -"/v1/persons/{hmppsId}/offences"
       -"/v1/persons/{hmppsId}/person-responsible-officer"
       -"/v1/persons/{hmppsId}/risks/serious-harm"
+      -"/v1/persons/{hmppsId}/risks/dynamic"
       -"/v1/persons/{hmppsId}/supervision-status"
       -"/v1/persons/{hmppsId}/sentences"
       -"/v1/persons/{hmppsId}/sentences/latest-key-dates-and-adjustments"
