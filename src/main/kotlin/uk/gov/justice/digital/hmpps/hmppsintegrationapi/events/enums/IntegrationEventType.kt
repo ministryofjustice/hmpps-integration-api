@@ -306,11 +306,6 @@ val LIMITED_ACCESS_EVENTS =
     DomainEventName.ProbabtionCase.Restriction.UPDATED,
   )
 
-val CORE_PERSON_RECORD_EVENTS =
-  setOf(
-    DomainEventName.CorePersonRecord.Match.UPDATED,
-  )
-
 enum class IntegrationEventType(
   val pathTemplate: String,
   val predicate: (HmppsDomainEvent) -> Boolean,
@@ -624,11 +619,6 @@ enum class IntegrationEventType(
     "v1/persons/{hmppsId}/tier/details",
     { TIER_EVENTS.contains(it.eventType) },
     description = "Tier Calculation Details Changed",
-  ),
-  CORE_PERSON_RECORD_CHANGED(
-    "v2/persons/{hmppsId}",
-    { CORE_PERSON_RECORD_EVENTS.contains(it.eventType) },
-    description = "Core Person Record Changed",
   ),
   PRISONER_MERGED(
     "v1/persons/{hmppsId}",

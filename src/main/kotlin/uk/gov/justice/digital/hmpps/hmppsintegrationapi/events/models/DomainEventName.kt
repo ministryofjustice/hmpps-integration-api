@@ -247,10 +247,4 @@ object DomainEventName {
       const val CHANGED = "tier.calculation.changed"
     }
   }
-
-  object CorePersonRecord {
-    object Match {
-      const val UPDATED = "core-person-record.match.updated"
-    }
-  }
 }
