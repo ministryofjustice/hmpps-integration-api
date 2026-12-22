@@ -19,7 +19,7 @@ class IntegrationEventTypeTest {
    */
   @Test
   fun `should have all event types expected`() {
-    val expectedEventTypesHashCode = 907762807
+    val expectedEventTypesHashCode = 65916655
 
     val actualEventTypesHashCode =
       IntegrationEventType.entries
