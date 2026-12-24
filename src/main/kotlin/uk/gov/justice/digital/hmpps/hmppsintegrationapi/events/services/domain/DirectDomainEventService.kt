@@ -9,7 +9,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.stereotype.Service
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.config.FeatureFlagConfig
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.entities.Metadata
-import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.exceptions.HmppsIdNotFoundException
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.exceptions.UnmappableUrlException
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.HmppsDomainEvent
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.EventNotificationService
@@ -60,8 +59,6 @@ class DirectDomainEventService(
           eventNotificationService.sendEvent(eventNotification)
         } catch (ume: UnmappableUrlException) {
           log.warn(ume.message)
-        } catch (hnf: HmppsIdNotFoundException) {
-          log.warn(hnf.message)
         }
       }
     }

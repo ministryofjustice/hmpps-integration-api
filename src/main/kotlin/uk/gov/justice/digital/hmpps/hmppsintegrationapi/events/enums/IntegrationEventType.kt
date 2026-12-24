@@ -15,8 +15,8 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.RegisterTyp
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.RegisterTypes.VISOR_CODE
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.RegisterTypes.WARRANT_SUMMONS_CODE
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.RegisterTypes.WEAPONS_CODE
-import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.exceptions.HmppsIdNotFoundException
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.exceptions.PrisonNotFoundException
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.exceptions.UnmappableUrlException
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.AdditionalInformation
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.DomainEventName
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.HmppsDomainEvent
@@ -691,7 +691,7 @@ enum class IntegrationEventType(
         if (alwaysContainsHmppsId == true) {
           throw EntityNotFoundException("Identifier could not be found in domain event message for path $pathTemplate")
         } else {
-          throw HmppsIdNotFoundException("Identifier could not be found in domain event message for path $pathTemplate")
+          throw UnmappableUrlException("Identifier could not be found in domain event message for path $pathTemplate")
         }
       }
       replacedPath = replacedPath.replace("{hmppsId}", hmppsId)
