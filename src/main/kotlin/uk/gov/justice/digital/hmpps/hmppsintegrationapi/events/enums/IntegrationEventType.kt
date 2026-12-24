@@ -16,6 +16,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.RegisterTyp
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.RegisterTypes.WARRANT_SUMMONS_CODE
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.RegisterTypes.WEAPONS_CODE
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.exceptions.PrisonNotFoundException
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.exceptions.UnmappableUrlException
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.AdditionalInformation
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.DomainEventName
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.HmppsDomainEvent
@@ -306,11 +307,17 @@ val LIMITED_ACCESS_EVENTS =
     DomainEventName.ProbabtionCase.Restriction.UPDATED,
   )
 
+val CORE_PERSON_RECORD_EVENTS =
+  setOf(
+    DomainEventName.CorePersonRecord.Match.UPDATED,
+  )
+
 enum class IntegrationEventType(
   val pathTemplate: String,
   val predicate: (HmppsDomainEvent) -> Boolean,
   val featureFlag: String? = null,
   val description: String,
+  val alwaysContainsHmppsId: Boolean = true,
 ) {
   DYNAMIC_RISKS_CHANGED(
     "v1/persons/{hmppsId}/risks/dynamic",
@@ -620,6 +627,12 @@ enum class IntegrationEventType(
     { TIER_EVENTS.contains(it.eventType) },
     description = "Tier Calculation Details Changed",
   ),
+  CORE_PERSON_RECORD_CHANGED(
+    "v2/persons/{hmppsId}",
+    { CORE_PERSON_RECORD_EVENTS.contains(it.eventType) },
+    description = "Core Person Record Changed",
+    alwaysContainsHmppsId = false,
+  ),
   PRISONER_MERGED(
     "v1/persons/{hmppsId}",
     { it.eventType == DomainEventName.PrisonOffenderEvents.Prisoner.MERGED },
@@ -633,10 +646,11 @@ enum class IntegrationEventType(
       additionalInformation: AdditionalInformation?,
       currentTime: LocalDateTime,
       metadata: Metadata?,
+      alwaysContainsHmppsId: Boolean,
     ): EventNotification {
       val removedNomisNumber = additionalInformation?.removedNomsNumber ?: throw IllegalStateException("removedNomsNumber is required for PRISONER_MERGED event")
 
-      return super.getNotification(baseUrl, removedNomisNumber, prisonId, additionalInformation, currentTime, metadata)
+      return super.getNotification(baseUrl, removedNomisNumber, prisonId, additionalInformation, currentTime, metadata, alwaysContainsHmppsId)
     }
   },
   PERSON_ACCESS_LIMITATIONS_CHANGED(
@@ -654,12 +668,13 @@ enum class IntegrationEventType(
     additionalInformation: AdditionalInformation?,
     currentTime: LocalDateTime,
     metadata: Metadata?,
+    alwaysContainsHmppsId: Boolean,
   ): EventNotification =
     EventNotification(
       eventType = this.toString(),
       hmppsId = hmppsId,
       prisonId = prisonId,
-      url = "$baseUrl/${path(hmppsId, prisonId, additionalInformation)}",
+      url = "$baseUrl/${path(hmppsId, prisonId, additionalInformation, alwaysContainsHmppsId)}",
       lastModifiedDatetime = currentTime,
       metadata = metadata,
     )
@@ -668,11 +683,16 @@ enum class IntegrationEventType(
     hmppsId: String?,
     prisonId: String?,
     additionalInformation: AdditionalInformation?,
+    alwaysContainsHmppsId: Boolean?,
   ): String {
     var replacedPath = pathTemplate
     if (replacedPath.contains("{hmppsId}")) {
       if (hmppsId == null) {
-        throw EntityNotFoundException("Identifier could not be found in domain event message for path $pathTemplate")
+        if (alwaysContainsHmppsId == true) {
+          throw EntityNotFoundException("Identifier could not be found in domain event message for path $pathTemplate")
+        } else {
+          throw UnmappableUrlException("Identifier could not be found in domain event message for path $pathTemplate")
+        }
       }
       replacedPath = replacedPath.replace("{hmppsId}", hmppsId)
     }

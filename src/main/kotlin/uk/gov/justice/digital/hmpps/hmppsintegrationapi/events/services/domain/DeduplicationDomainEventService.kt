@@ -50,6 +50,7 @@ class DeduplicationDomainEventService(
               additionalInformation,
               currentTime,
               supervisionStatus?.let { Metadata(supervisionStatus = supervisionStatus) },
+              integrationEventType.alwaysContainsHmppsId,
             )
 
           eventNotificationRepository.insert(eventNotification)

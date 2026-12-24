@@ -53,6 +53,7 @@ class DirectDomainEventService(
               additionalInformation,
               currentTime,
               supervisionStatus?.let { Metadata(supervisionStatus = supervisionStatus) },
+              integrationEventType.alwaysContainsHmppsId,
             )
 
           eventNotificationService.sendEvent(eventNotification)
