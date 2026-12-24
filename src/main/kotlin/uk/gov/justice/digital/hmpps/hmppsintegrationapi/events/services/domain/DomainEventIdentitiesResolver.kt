@@ -73,7 +73,7 @@ class DomainEventIdentitiesResolver(
    */
   fun getSupervisionStatus(hmppsId: String?): String? = personService.getSupervisionStatus(hmppsId).name
 
-  private fun getNomisNumber(hmppsEvent: HmppsDomainEvent): String? {
+  fun getNomisNumber(hmppsEvent: HmppsDomainEvent): String? {
     val nomsNumber =
       hmppsEvent.personReference?.findNomsIdentifier()
         ?: hmppsEvent.additionalInformation?.nomsNumber

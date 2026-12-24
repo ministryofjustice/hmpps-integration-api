@@ -104,6 +104,7 @@ feature-flag:
   contact-events-notifications-enabled: false
   limited-access-notifications-enabled: true
   deduplicate-events: true
+  legacy-events-enabled: false
 
 #authorisation.consumers - now defined in the configuration repository
 
