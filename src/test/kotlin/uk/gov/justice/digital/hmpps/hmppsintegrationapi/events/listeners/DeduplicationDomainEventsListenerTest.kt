@@ -301,6 +301,27 @@ abstract class DomainEventsListenerTestCase {
     }
   }
 
+  protected fun onDomainEventShouldNotCreateEventNotification(
+    hmppsEventRawMessage: String,
+    expectedNotificationType: String,
+  ) {
+    assumeIdentities(null)
+    onDomainEventShouldNotCreateEventNotifications(hmppsEventRawMessage, expectedNotificationType)
+  }
+
+  protected fun onDomainEventShouldNotCreateEventNotifications(
+    hmppsEventRawMessage: String,
+    vararg expectedNotificationType: String,
+  ) {
+    // Act
+    domainEventsListener.onDomainEvent(hmppsEventRawMessage)
+
+    // Assert
+    expectedNotificationType.forEach { expectedEventType ->
+      verify(exactly = 0) { eventNotificationRepository.insert(match { it.eventType == expectedEventType }) }
+    }
+  }
+
   protected fun executeShouldSaveEventNotification(
     hmppsDomainEvent: HmppsDomainEvent,
     expectedEventNotification: EventNotification,
