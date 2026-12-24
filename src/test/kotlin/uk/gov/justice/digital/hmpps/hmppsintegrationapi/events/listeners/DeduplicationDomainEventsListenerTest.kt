@@ -28,6 +28,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.HmppsDomai
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.repository.EventNotificationRepository
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DeduplicationDomainEventService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DomainEventIdentitiesResolver
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.legacy.LegacyPrisonEventsService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.telemetry.TelemetryService
 import java.time.Clock
 import java.time.LocalDateTime
@@ -237,6 +238,8 @@ abstract class DomainEventsListenerTestCase {
   protected val domainEventIdentitiesResolver = mockk<DomainEventIdentitiesResolver>()
   protected val telemetryService = mockk<TelemetryService>()
   protected val featureFlagTestConfig = FeatureFlagTestConfig()
+  protected val legacyPrisonEventsService = mockk<LegacyPrisonEventsService>()
+  protected val featureFlag = mockk<FeatureFlagConfig>()
 
   protected val deduplicationDomainEventService =
     DeduplicationDomainEventService(
@@ -247,7 +250,7 @@ abstract class DomainEventsListenerTestCase {
       featureFlagTestConfig.featureFlagConfig,
     )
 
-  val domainEventsListener = DomainEventsListener(deduplicationDomainEventService, telemetryService)
+  val domainEventsListener = DomainEventsListener(deduplicationDomainEventService, telemetryService, legacyPrisonEventsService, featureFlag)
 
   @BeforeEach
   open fun setupEventTest() {

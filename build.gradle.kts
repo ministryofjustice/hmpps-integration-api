@@ -55,6 +55,9 @@ dependencies {
   implementation("com.jayway.jsonpath:json-path:3.0.0")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
   implementation("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0")
+  implementation("software.amazon.awssdk:dynamodb:2.56.0")
+  implementation("software.amazon.awssdk:dynamodb-enhanced:2.56.0")
+  implementation("software.amazon.awssdk:url-connection-client:2.56.0")
 
   testImplementation("org.springframework.boot:spring-boot-starter-test")
   testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")

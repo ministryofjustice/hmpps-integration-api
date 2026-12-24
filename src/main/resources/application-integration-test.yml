@@ -19,6 +19,10 @@ management.endpoint:
   health.cache.time-to-live: 0
   info.cache.time-to-live: 0
 
+dynamodb:
+  legacy-event-table-name: legacy_offender_event
+  provider: localstack
+
 services:
   int-api:
     base-url: https://localhost:8443
@@ -160,6 +164,7 @@ feature-flag:
   limited-access-notifications-enabled: true
   use-probation-search-for-person-search: false
   deduplicate-events: true
+  legacy-events-enabled: true
 
 authorisation:
   consumers:

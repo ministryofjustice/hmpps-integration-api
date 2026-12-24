@@ -31,6 +31,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.listener.DomainEv
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.EventNotificationService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DirectDomainEventService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DomainEventIdentitiesResolver
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.legacy.LegacyPrisonEventsService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.telemetry.TelemetryService
 import java.time.Clock
 import java.time.LocalDateTime
@@ -254,7 +255,9 @@ abstract class DirectDomainEventsListenerTestCase {
 
   protected val eventNotificationService: EventNotificationService = mock()
   protected val domainEventIdentitiesResolver = mockk<DomainEventIdentitiesResolver>()
+  protected val legacyPrisonEventsService = mockk<LegacyPrisonEventsService>()
   protected val telemetryService = mockk<TelemetryService>()
+  protected val featureFlag = mockk<FeatureFlagConfig>()
   protected val featureFlagTestConfig = FeatureFlagTestConfig()
 
   protected val directDomainEventService =
@@ -265,7 +268,7 @@ abstract class DirectDomainEventsListenerTestCase {
       featureFlagTestConfig.featureFlagConfig,
       eventNotificationService,
     )
-  protected val domainEventsListener = DomainEventsListener(directDomainEventService, telemetryService)
+  protected val domainEventsListener = DomainEventsListener(directDomainEventService, telemetryService, legacyPrisonEventsService, featureFlag)
 
   @BeforeEach
   open fun setupEventTest() {

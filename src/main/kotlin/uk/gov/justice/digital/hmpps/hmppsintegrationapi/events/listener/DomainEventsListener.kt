@@ -8,7 +8,6 @@ import io.awspring.cloud.sqs.listener.ListenerExecutionFailedException
 import io.sentry.spring7.tracing.SentryTransaction
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -16,6 +15,7 @@ import uk.gov.justice.digital.hmpps.hmppsintegrationapi.config.FeatureFlagConfig
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.HmppsDomainEvent
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.SQSMessage
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DomainEventService
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.legacy.LegacyPrisonEventsService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.telemetry.TelemetryService
 import java.util.concurrent.CompletionException
 
@@ -23,8 +23,10 @@ import java.util.concurrent.CompletionException
 @Service
 @Transactional
 class DomainEventsListener(
-  @Autowired val domainEventService: DomainEventService,
+  private val domainEventService: DomainEventService,
   private val telemetryService: TelemetryService,
+  private val legacyPrisonEventsService: LegacyPrisonEventsService,
+  private val featureFlagConfig: FeatureFlagConfig,
 ) {
   private companion object {
     val log: Logger = LoggerFactory.getLogger(this::class.java)
@@ -39,6 +41,11 @@ class DomainEventsListener(
     try {
       val hmppsDomainEventMessage: SQSMessage = objectMapper.readValue(rawMessage)
       val hmppsDomainEvent: HmppsDomainEvent = objectMapper.readValue(hmppsDomainEventMessage.message)
+
+      if (featureFlagConfig.isEnabled(FeatureFlagConfig.LEGACY_EVENTS_ENABLED)) {
+        legacyPrisonEventsService.writeLegacyEvent(hmppsDomainEvent)
+      }
+
       domainEventService.execute(hmppsDomainEvent)
     } catch (e: Exception) {
       telemetryService.captureException(unwrapSqsExceptions(e))

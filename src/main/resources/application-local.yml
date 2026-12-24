@@ -110,6 +110,7 @@ feature-flag:
   contact-events-notifications-enabled: true
   limited-access-notifications-enabled: true
   deduplicate-events: false
+  legacy-events-enabled: false
 
 authorisation:
   consumers:
