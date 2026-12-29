@@ -239,7 +239,6 @@ abstract class DomainEventsListenerTestCase {
   protected val telemetryService = mockk<TelemetryService>()
   protected val featureFlagTestConfig = FeatureFlagTestConfig()
   protected val legacyPrisonEventsService = mockk<LegacyPrisonEventsService>()
-  protected val featureFlag = mockk<FeatureFlagConfig>()
 
   protected val deduplicationDomainEventService =
     DeduplicationDomainEventService(
@@ -250,7 +249,7 @@ abstract class DomainEventsListenerTestCase {
       featureFlagTestConfig.featureFlagConfig,
     )
 
-  val domainEventsListener = DomainEventsListener(deduplicationDomainEventService, telemetryService, legacyPrisonEventsService, featureFlag)
+  val domainEventsListener = DomainEventsListener(deduplicationDomainEventService, telemetryService, legacyPrisonEventsService, featureFlagTestConfig.featureFlagConfig)
 
   @BeforeEach
   open fun setupEventTest() {
@@ -261,6 +260,7 @@ abstract class DomainEventsListenerTestCase {
         FeatureFlagConfig.PRISONER_BASE_LOCATION_CHANGED_NOTIFICATIONS_ENABLED,
         FeatureFlagConfig.PRISONER_MERGED_NOTIFICATIONS_ENABLED,
         FeatureFlagConfig.USE_ASSESSMENT_SUMMARY_ENDPOINT,
+        FeatureFlagConfig.LEGACY_EVENTS_ENABLED,
       )
 
     enabledFeatureFlags.forEach { featureFlagTestConfig.assumeFeatureFlag(it, true) }
@@ -270,6 +270,8 @@ abstract class DomainEventsListenerTestCase {
     every { eventNotificationRepository.insert(any()) } returnsArgument 0
 
     every { telemetryService.captureException(any()) } just Runs
+
+    every { legacyPrisonEventsService.writeLegacyEvent(any()) } just Runs
   }
 
   @AfterEach

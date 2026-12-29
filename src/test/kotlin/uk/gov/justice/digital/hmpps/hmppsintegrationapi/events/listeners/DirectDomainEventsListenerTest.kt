@@ -257,7 +257,6 @@ abstract class DirectDomainEventsListenerTestCase {
   protected val domainEventIdentitiesResolver = mockk<DomainEventIdentitiesResolver>()
   protected val legacyPrisonEventsService = mockk<LegacyPrisonEventsService>()
   protected val telemetryService = mockk<TelemetryService>()
-  protected val featureFlag = mockk<FeatureFlagConfig>()
   protected val featureFlagTestConfig = FeatureFlagTestConfig()
 
   protected val directDomainEventService =
@@ -268,7 +267,7 @@ abstract class DirectDomainEventsListenerTestCase {
       featureFlagTestConfig.featureFlagConfig,
       eventNotificationService,
     )
-  protected val domainEventsListener = DomainEventsListener(directDomainEventService, telemetryService, legacyPrisonEventsService, featureFlag)
+  protected val domainEventsListener = DomainEventsListener(directDomainEventService, telemetryService, legacyPrisonEventsService, featureFlagTestConfig.featureFlagConfig)
 
   @BeforeEach
   open fun setupEventTest() {
@@ -278,6 +277,7 @@ abstract class DirectDomainEventsListenerTestCase {
         FeatureFlagConfig.PERSON_LANGUAGES_CHANGED_NOTIFICATIONS_ENABLED,
         FeatureFlagConfig.PRISONER_BASE_LOCATION_CHANGED_NOTIFICATIONS_ENABLED,
         FeatureFlagConfig.PRISONER_MERGED_NOTIFICATIONS_ENABLED,
+        FeatureFlagConfig.LEGACY_EVENTS_ENABLED,
       )
 
     enabledFeatureFlags.forEach { featureFlagTestConfig.assumeFeatureFlag(it, true) }
@@ -285,6 +285,8 @@ abstract class DirectDomainEventsListenerTestCase {
     featureFlagTestConfig.assumeFeatureFlag(FeatureFlagConfig.DEDUPLICATE_EVENTS, false)
 
     every { telemetryService.captureException(any()) } just Runs
+
+    every { legacyPrisonEventsService.writeLegacyEvent(any()) } just Runs
   }
 
   @AfterEach
