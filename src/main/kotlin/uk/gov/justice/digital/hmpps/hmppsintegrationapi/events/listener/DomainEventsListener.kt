@@ -43,6 +43,7 @@ class DomainEventsListener(
       val hmppsDomainEvent: HmppsDomainEvent = objectMapper.readValue(hmppsDomainEventMessage.message)
 
       if (featureFlagConfig.isEnabled(FeatureFlagConfig.LEGACY_EVENTS_ENABLED)) {
+        log.info("Calling async process writeLegacyEvent")
         legacyPrisonEventsService.writeLegacyEvent(hmppsDomainEvent)
       }
 

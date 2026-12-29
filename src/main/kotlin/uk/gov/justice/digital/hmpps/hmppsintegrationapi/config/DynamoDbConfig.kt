@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.scheduling.annotation.EnableAsync
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials
 import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider
@@ -16,6 +17,7 @@ import java.net.URI
 
 @ConditionalOnProperty("feature-flag.${FeatureFlagConfig.LEGACY_EVENTS_ENABLED}", havingValue = "true")
 @Configuration
+@EnableAsync
 class DynamoDbConfig {
   @Bean
   fun dynamoDbClient(
