@@ -3,10 +3,30 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.7"
   kotlin("plugin.spring") version "2.5.0"
-  id("dev.detekt") version "2.0.0-alpha.8"
+  id("dev.detekt") version "2.0.0-alpha.7"
   id("org.jetbrains.kotlinx.kover") version "0.9.11"
+}
+
+configurations.all {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "org.apache.httpcomponents.client5" &&
+      requested.name == "httpclient5"
+    ) {
+      useVersion("5.6.6")
+      because("Fix CVE-2026-135460 CVE-2026-135461")
+    }
+
+    if (requested.group == "org.webjars" &&
+      requested.name == "swagger-ui" &&
+      requested.version == "5.34.0"
+    ) {
+      useVersion("5.36.0")
+      because("Fix CVE-2026-135460 CVE-2026-135461")
+    }
+
+  }
 }
 
 configurations.register("koverCli") {
