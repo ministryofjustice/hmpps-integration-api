@@ -3,10 +3,21 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.7"
   kotlin("plugin.spring") version "2.5.0"
-  id("dev.detekt") version "2.0.0-alpha.8"
+  id("dev.detekt") version "2.0.0-alpha.7"
   id("org.jetbrains.kotlinx.kover") version "0.9.11"
+}
+
+configurations.all {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "org.apache.httpcomponents.client5" &&
+      requested.name == "httpclient5"
+    ) {
+      useVersion("5.6.6")
+      because("Fix CVE-2026-135460 CVE-2026-135461")
+    }
+  }
 }
 
 configurations.register("koverCli") {
@@ -19,6 +30,15 @@ configurations {
   testImplementation { exclude(group = "org.junit.vintage") }
   all {
     exclude(group = "dev.detekt", module = "detekt-report-checkstyle")
+  }
+}
+
+configurations.matching { it.name.startsWith("test") }.all {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "org.springdoc") {
+      useVersion("3.2.0")
+      because("Downgrade springdoc to 3.2.0 in tests for OpenApiInteractionValidator (Swagger Core 2.x) compatibility")
+    }
   }
 }
 
@@ -46,7 +66,7 @@ dependencies {
     exclude("org.springframework.security", "spring-security-crypto")
     exclude("org.springframework.security", "spring-security-web")
   }
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
   implementation("javax.xml.bind:jaxb-api:2.3.1")
   implementation("org.glassfish.jaxb:jaxb-runtime:4.0.10")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
