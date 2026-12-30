@@ -17,15 +17,6 @@ configurations.all {
       useVersion("5.6.6")
       because("Fix CVE-2026-135460 CVE-2026-135461")
     }
-
-    if (requested.group == "org.webjars" &&
-      requested.name == "swagger-ui" &&
-      requested.version == "5.34.0"
-    ) {
-      useVersion("5.36.0")
-      because("Fix CVE-2026-135460 CVE-2026-135461")
-    }
-
   }
 }
 
@@ -39,6 +30,15 @@ configurations {
   testImplementation { exclude(group = "org.junit.vintage") }
   all {
     exclude(group = "dev.detekt", module = "detekt-report-checkstyle")
+  }
+}
+
+configurations.matching { it.name.startsWith("test") }.all {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "org.springdoc") {
+      useVersion("3.2.0")
+      because("Downgrade springdoc to 3.2.0 in tests for OpenApiInteractionValidator (Swagger Core 2.x) compatibility")
+    }
   }
 }
 
@@ -66,7 +66,7 @@ dependencies {
     exclude("org.springframework.security", "spring-security-crypto")
     exclude("org.springframework.security", "spring-security-web")
   }
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
   implementation("javax.xml.bind:jaxb-api:2.3.1")
   implementation("org.glassfish.jaxb:jaxb-runtime:4.0.10")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")

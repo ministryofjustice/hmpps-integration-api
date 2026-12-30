@@ -1,9 +1,8 @@
 package uk.gov.justice.digital.hmpps.hmppsintegrationapi.util
 
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import tools.jackson.databind.DeserializationFeature
+import tools.jackson.dataformat.yaml.YAMLMapper
+import tools.jackson.module.kotlin.kotlinModule
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.config.AuthorisationConfig
 
 /**
@@ -20,9 +19,11 @@ class AuthorisationConfigReader(
    */
   fun read(environment: String): AuthorisationConfig {
     val yamlMapper =
-      ObjectMapper(YAMLFactory())
-        .registerKotlinModule()
-        .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+      YAMLMapper
+        .builder()
+        .addModule(kotlinModule())
+        .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+        .build()
     val configFile = fileManager.readFileFromResourcesFolder("application-$environment.yml")
     val config = yamlMapper.readTree(configFile)
     return yamlMapper.treeToValue(config.at("/authorisation"), AuthorisationConfig::class.java)
