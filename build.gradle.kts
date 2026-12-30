@@ -3,10 +3,21 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.7"
   kotlin("plugin.spring") version "2.5.0"
   id("dev.detekt") version "2.0.0-alpha.7"
   id("org.jetbrains.kotlinx.kover") version "0.9.11"
+}
+
+configurations.all {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "org.apache.httpcomponents.client5" &&
+      requested.name == "httpclient5"
+    ) {
+      useVersion("5.6.6")
+      because("Fix CVE-2026-135460 CVE-2026-135461")
+    }
+  }
 }
 
 configurations.register("koverCli") {
@@ -22,6 +33,15 @@ configurations {
   }
 }
 
+configurations.matching { it.name.startsWith("test") }.all {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "org.springdoc") {
+      useVersion("3.2.0")
+      because("Downgrade springdoc to 3.2.0 in tests for OpenApiInteractionValidator (Swagger Core 2.x) compatibility")
+    }
+  }
+}
+
 dependencies {
   runtimeOnly("io.jsonwebtoken:jjwt-impl:0.13.0")
   runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.13.0")
@@ -33,20 +53,20 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-jdbc")
   runtimeOnly("org.springframework.boot:spring-boot-starter-flyway")
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
-  implementation("io.sentry:sentry-spring-boot-4-starter:8.67.0")
-  implementation("io.sentry:sentry-logback:8.67.0")
+  implementation("io.sentry:sentry-spring-boot-4-starter:8.69.1")
+  implementation("io.sentry:sentry-logback:8.69.1")
   implementation("org.springframework.data:spring-data-jdbc")
   implementation("org.springframework.data:spring-data-commons")
   implementation("org.springframework:spring-aop")
   implementation("org.aspectj:aspectjweaver")
-  implementation("tools.jackson.module:jackson-module-kotlin:3.3.0")
-  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.6.0") {
+  implementation("tools.jackson.module:jackson-module-kotlin:3.3.1")
+  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.7.0") {
     exclude("org.springframework.security", "spring-security-config")
     exclude("org.springframework.security", "spring-security-core")
     exclude("org.springframework.security", "spring-security-crypto")
     exclude("org.springframework.security", "spring-security-web")
   }
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
   implementation("javax.xml.bind:jaxb-api:2.3.1")
   implementation("org.glassfish.jaxb:jaxb-runtime:4.0.10")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
@@ -61,14 +81,14 @@ dependencies {
 
   testImplementation("org.springframework.boot:spring-boot-starter-test")
   testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
-  testImplementation("io.kotest:kotest-assertions-json-jvm:6.2.7")
-  testImplementation("io.kotest:kotest-runner-junit5-jvm:6.2.7")
-  testImplementation("io.kotest:kotest-assertions-core-jvm:6.2.7")
-  testImplementation("io.kotest:kotest-extensions-spring:6.2.7")
+  testImplementation("io.kotest:kotest-assertions-json-jvm:6.3.0")
+  testImplementation("io.kotest:kotest-runner-junit5-jvm:6.3.0")
+  testImplementation("io.kotest:kotest-assertions-core-jvm:6.3.0")
+  testImplementation("io.kotest:kotest-extensions-spring:6.3.0")
   add("koverCli", "org.jetbrains.kotlinx:kover-cli:0.9.11")
-  testImplementation("org.wiremock:wiremock-standalone:3.13.2")
+  testImplementation("org.wiremock:wiremock-standalone:3.13.3")
   testImplementation("org.mockito:mockito-core:5.25.0")
-  testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
+  testImplementation("org.awaitility:awaitility-kotlin:4.4.1")
   testImplementation("com.atlassian.oai:swagger-request-validator-wiremock:2.46.1") {
     // Exclude WireMock artifacts
     exclude(group = "com.github.tomakehurst", module = "wiremock")
