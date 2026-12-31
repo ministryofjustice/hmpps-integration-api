@@ -3,3 +3,4 @@ source "https://rubygems.org"
 # Include the tech docs gem
 gem 'govuk_tech_docs'
 gem 'middleman', '4.6.3'
+gem 'sassc-embedded', '~> 1.80'

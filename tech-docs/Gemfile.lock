@@ -189,14 +189,14 @@ GEM
     rexml (3.5.3)
     rouge (4.7.0)
     sass (3.4.25)
-    sass-embedded (2.3.0-arm64-darwin)
+    sass-embedded (1.109.0-arm64-darwin)
       google-protobuf (~> 4.31)
-    sass-embedded (2.3.0-x86_64-linux-gnu)
+    sass-embedded (1.109.0-x86_64-linux-gnu)
       google-protobuf (~> 4.31)
     sassc (2.4.0)
       ffi (~> 1.9)
-    sassc-embedded (2.0.0)
-      sass-embedded (~> 2.0)
+    sassc-embedded (1.80.10)
+      sass-embedded (~> 1.80)
     schmooze (0.2.0)
     securerandom (0.4.1)
     servolux (0.13.0)
@@ -220,11 +220,13 @@ GEM
 
 PLATFORMS
   arm64-darwin-23
+  arm64-darwin-25
   x86_64-linux
 
 DEPENDENCIES
   govuk_tech_docs
   middleman (= 4.6.3)
+  sassc-embedded (~> 1.80)
 
 BUNDLED WITH
    2.3.26
