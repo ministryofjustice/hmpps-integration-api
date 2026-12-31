@@ -13,10 +13,10 @@ object DynamoCursorUtil {
 
     // Convert AttributeValue map to a serializable map that supports only String and Number keys
     val simpleMap =
-      lastEvaluatedKey.mapValues { (_, v) ->
+      lastEvaluatedKey.mapValues { (_, attributeValue) ->
         when {
-          v.s() != null -> mapOf("S" to v.s())
-          v.n() != null -> mapOf("N" to v.n())
+          attributeValue.s() != null -> mapOf("S" to attributeValue.s()) // String Attribute Type
+          attributeValue.n() != null -> mapOf("N" to attributeValue.n()) // Number Attribute Type
           else -> throw IllegalArgumentException("Unsupported key type")
         }
       }

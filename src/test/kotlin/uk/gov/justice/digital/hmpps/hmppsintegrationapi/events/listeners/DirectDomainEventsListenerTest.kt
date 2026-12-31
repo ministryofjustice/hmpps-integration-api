@@ -25,9 +25,12 @@ import org.springframework.messaging.support.GenericMessage
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.config.FeatureFlagConfig
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.config.FeatureFlagTestConfig
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.entities.EventNotification
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.entities.LegacyPrisonEvent
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.IntegrationEventType
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.LegacyEventType
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.helpers.SqsNotificationGeneratingHelper
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.listener.DomainEventsListener
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.repository.LegacyOffenderEventRepository
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.EventNotificationService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DirectDomainEventService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DomainEventIdentitiesResolver
@@ -54,6 +57,25 @@ class DirectDomainEventsListenerTest : DirectDomainEventsListenerTestCase() {
     assumeIdentities(hmppsId = crn)
 
     onDomainEventShouldSendEventNotification(hmppsEventRawMessage, expectedNotificationType)
+  }
+
+  @Test
+  fun `when prisoner-offender-search prisoner updated for PERSONAL_DETAILS event is received it should write to the DB`() {
+    val nomsId = "A1234AA"
+    assumeIdentities(hmppsId = crn, prisonId = "MKI", nomsId = nomsId)
+    val type = "prisoner-offender-search.prisoner.updated"
+    val personalDetailsChanged =
+      """
+      {\"additionalInformation\":{\"nomsNumber\":\"$nomsId\",\"categoriesChanged\":[\"PERSONAL_DETAILS\"]},\"occurredAt\":\"2026-12-09T16:19:30.450261695Z\",\"eventType\":\"$type\",\"version\":1,\"description\":\"A prisoner record has been updated\",\"detailUrl\":\"https://prisoner-search-dev.prison.service.justice.gov.uk/prisoner/$nomsId\",\"personReference\":{\"identifiers\":[{\"type\":\"NOMS\",\"value\":\"$nomsId\"}]}}
+      """.trimIndent()
+    val message = sqsNotificationHelper.createDomainEvent(message = personalDetailsChanged, type = type)
+    domainEventsListener.onDomainEvent(message)
+    argumentCaptor<LegacyPrisonEvent>().apply {
+      org.mockito.kotlin
+        .verify(legacyOffenderEventRepository, atLeast(1))
+        .save(capture())
+      Assertions.assertThat(firstValue.event).isEqualTo(LegacyEventType.PERSONAL_DETAILS_CHANGED.name)
+    }
   }
 
   @ParameterizedTest
@@ -255,7 +277,8 @@ abstract class DirectDomainEventsListenerTestCase {
 
   protected val eventNotificationService: EventNotificationService = mock()
   protected val domainEventIdentitiesResolver = mockk<DomainEventIdentitiesResolver>()
-  protected val legacyPrisonEventsService = mockk<LegacyPrisonEventsService>()
+  protected val legacyOffenderEventRepository: LegacyOffenderEventRepository = mock()
+  protected val legacyPrisonEventsService = LegacyPrisonEventsService(legacyOffenderEventRepository, domainEventIdentitiesResolver)
   protected val telemetryService = mockk<TelemetryService>()
   protected val featureFlagTestConfig = FeatureFlagTestConfig()
 
@@ -285,8 +308,6 @@ abstract class DirectDomainEventsListenerTestCase {
     featureFlagTestConfig.assumeFeatureFlag(FeatureFlagConfig.DEDUPLICATE_EVENTS, false)
 
     every { telemetryService.captureException(any()) } just Runs
-
-    every { legacyPrisonEventsService.writeLegacyEvent(any()) } just Runs
   }
 
   @AfterEach
@@ -326,9 +347,11 @@ abstract class DirectDomainEventsListenerTestCase {
   protected fun assumeIdentities(
     hmppsId: String? = null,
     prisonId: String? = null,
+    nomsId: String? = null,
   ) {
     every { domainEventIdentitiesResolver.getHmppsId(any()) } returns hmppsId
     every { domainEventIdentitiesResolver.getPrisonId(any()) } returns prisonId
     every { domainEventIdentitiesResolver.getSupervisionStatus(any()) } returns "PRISONS"
+    every { domainEventIdentitiesResolver.getNomisNumber(any()) } returns nomsId
   }
 }

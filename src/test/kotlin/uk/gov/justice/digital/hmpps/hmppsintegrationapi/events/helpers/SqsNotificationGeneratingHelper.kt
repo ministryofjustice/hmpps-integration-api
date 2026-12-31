@@ -295,5 +295,26 @@ class SqsNotificationGeneratingHelper(
     }
   }
 
+  fun createDomainEvent(
+    message: String,
+    type: String,
+  ) = """
+    {
+      "Type" : "Notification",
+      "MessageId" : "9bbd7d08-f3b7-59d1-a860-1e9b8f61baaa",
+      "TopicArn" : "arn:aws:sns:eu-west-2:754256621582:cloud-platform-Digital-Prison-Services-e29fb030a51b3576dd645aa5e460e573",
+      "Message" : "$message",
+      "Timestamp" : "2026-12-09T15:58:14.400Z",
+      "SignatureVersion" : "1",
+      "Signature" : "PWfwkyFL+JaKAbVa6jmFYG7F1h6W9eAePpZ1kZlVhPOzIUlKdtJcA3l+pkNm/tJHXEOAUzEc+xiqjTIz2XYUum8WeWjOnoJLaf9jTl/8HQ1clyn8cEyv9PtCgXmapTq+eH6wCahAlDjPSZoFozIKeBzIACQJyt7nFTCCtVuSIzWsBthan/2Xp4jDUdPTIOzdsXUlfP2SdGcVSCeUztplh3742/ioNytThmLTRqSCcmMHyDHuqaLIGwnU+YjVeZRdimGlOselOIwp4rx+1kLaLWZLLzgs9HdFCiRdPqhLISwiQC6Cz7WNm7ST4s5TP+hD3JR4GWog2qU3vUsiNY9hnA==",
+      "SigningCertURL" : "https://sns.eu-west-2.amazonaws.com/SimpleNotificationService-1e59c4574facfe41babdb2d652f8ebef.pem",
+      "UnsubscribeURL" : "https://sns.eu-west-2.amazonaws.com/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:eu-west-2:754256621582:cloud-platform-Digital-Prison-Services-e29fb030a51b3576dd645aa5e460e573:842c6089-3928-4937-9df8-6807e24c0be4",
+      "MessageAttributes" : {
+        "traceparent" : {"Type":"String","Value":"00-e76931a4f6ef99edac3edf8593bbb6c3-b3ca4f806a60d722-03"},
+        "eventType" : {"Type":"String","Value":"$type"}
+      }
+    }
+    """.trimIndent()
+
   private fun SQSMessage.domainEvent(): HmppsDomainEvent = extractDomainEventFrom(this)
 }
