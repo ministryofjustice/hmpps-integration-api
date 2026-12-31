@@ -142,6 +142,7 @@ feature-flag:
   contact-events-notifications-enabled: true
   limited-access-notifications-enabled: true
   deduplicate-events: true
+  legacy-events-enabled: true
 
 authorisation:
   consumers:

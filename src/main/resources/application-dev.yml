@@ -2,6 +2,10 @@ spring:
   config:
     import: "optional:file:/app/authorisation.yaml"
 
+dynamodb:
+  legacy-event-table-name: ${LEGACY_EVENT_TABLE_NAME}
+  provider: aws
+
 services:
   int-api:
     base-url: https://dev.integration-api.hmpps.service.justice.gov.uk
@@ -102,6 +106,7 @@ feature-flag:
   contact-events-notifications-enabled: true
   limited-access-notifications-enabled: true
   deduplicate-events: true
+  legacy-events-enabled: true
 
 #authorisation.consumers - now defined in the configuration repository
 

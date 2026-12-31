@@ -10,6 +10,7 @@ import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
 import io.mockk.verify
+import org.assertj.core.api.Assertions
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
@@ -17,17 +18,24 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
+import org.mockito.Mockito.mock
+import org.mockito.kotlin.argumentCaptor
+import org.mockito.kotlin.atLeast
 import org.springframework.messaging.support.GenericMessage
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.config.FeatureFlagConfig
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.config.FeatureFlagTestConfig
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.entities.EventNotification
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.entities.LegacyPrisonEvent
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.IntegrationEventType
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.enums.LegacyEventType
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.helpers.SqsNotificationGeneratingHelper
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.listener.DomainEventsListener
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.models.HmppsDomainEvent
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.repository.EventNotificationRepository
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.repository.LegacyOffenderEventRepository
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DeduplicationDomainEventService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.domain.DomainEventIdentitiesResolver
+import uk.gov.justice.digital.hmpps.hmppsintegrationapi.events.services.legacy.LegacyPrisonEventsService
 import uk.gov.justice.digital.hmpps.hmppsintegrationapi.telemetry.TelemetryService
 import java.time.Clock
 import java.time.LocalDateTime
@@ -50,6 +58,25 @@ class DeduplicationDomainEventsListenerTest : DomainEventsListenerTestCase() {
     assumeIdentities(hmppsId = crn)
 
     onDomainEventShouldCreateEventNotification(hmppsEventRawMessage, expectedNotificationType)
+  }
+
+  @Test
+  fun `when prisoner-offender-search prisoner updated for PERSONAL_DETAILS event is received it should write to the DB`() {
+    val nomsId = "A1234AA"
+    assumeIdentities(hmppsId = crn, prisonId = "MKI", nomsId = nomsId)
+    val type = "prisoner-offender-search.prisoner.updated"
+    val personalDetailsChanged =
+      """
+      {\"additionalInformation\":{\"nomsNumber\":\"$nomsId\",\"categoriesChanged\":[\"PERSONAL_DETAILS\"]},\"occurredAt\":\"2026-12-09T16:19:30.450261695Z\",\"eventType\":\"$type\",\"version\":1,\"description\":\"A prisoner record has been updated\",\"detailUrl\":\"https://prisoner-search-dev.prison.service.justice.gov.uk/prisoner/$nomsId\",\"personReference\":{\"identifiers\":[{\"type\":\"NOMS\",\"value\":\"$nomsId\"}]}}
+      """.trimIndent()
+    val message = sqsNotificationHelper.createDomainEvent(message = personalDetailsChanged, type = type)
+    domainEventsListener.onDomainEvent(message)
+    argumentCaptor<LegacyPrisonEvent>().apply {
+      org.mockito.kotlin
+        .verify(legacyOffenderEventRepository, atLeast(1))
+        .save(capture())
+      Assertions.assertThat(firstValue.event).isEqualTo(LegacyEventType.PERSONAL_DETAILS_CHANGED.name)
+    }
   }
 
   @ParameterizedTest
@@ -237,6 +264,8 @@ abstract class DomainEventsListenerTestCase {
   protected val domainEventIdentitiesResolver = mockk<DomainEventIdentitiesResolver>()
   protected val telemetryService = mockk<TelemetryService>()
   protected val featureFlagTestConfig = FeatureFlagTestConfig()
+  protected val legacyOffenderEventRepository: LegacyOffenderEventRepository = mock()
+  protected val legacyPrisonEventsService = LegacyPrisonEventsService(legacyOffenderEventRepository, domainEventIdentitiesResolver)
 
   protected val deduplicationDomainEventService =
     DeduplicationDomainEventService(
@@ -247,7 +276,7 @@ abstract class DomainEventsListenerTestCase {
       featureFlagTestConfig.featureFlagConfig,
     )
 
-  val domainEventsListener = DomainEventsListener(deduplicationDomainEventService, telemetryService)
+  val domainEventsListener = DomainEventsListener(deduplicationDomainEventService, telemetryService, legacyPrisonEventsService, featureFlagTestConfig.featureFlagConfig)
 
   @BeforeEach
   open fun setupEventTest() {
@@ -258,6 +287,7 @@ abstract class DomainEventsListenerTestCase {
         FeatureFlagConfig.PRISONER_BASE_LOCATION_CHANGED_NOTIFICATIONS_ENABLED,
         FeatureFlagConfig.PRISONER_MERGED_NOTIFICATIONS_ENABLED,
         FeatureFlagConfig.USE_ASSESSMENT_SUMMARY_ENDPOINT,
+        FeatureFlagConfig.LEGACY_EVENTS_ENABLED,
       )
 
     enabledFeatureFlags.forEach { featureFlagTestConfig.assumeFeatureFlag(it, true) }
@@ -355,9 +385,11 @@ abstract class DomainEventsListenerTestCase {
   protected fun assumeIdentities(
     hmppsId: String? = null,
     prisonId: String? = null,
+    nomsId: String? = null,
   ) {
     every { domainEventIdentitiesResolver.getHmppsId(any()) } returns hmppsId
     every { domainEventIdentitiesResolver.getPrisonId(any()) } returns prisonId
     every { domainEventIdentitiesResolver.getSupervisionStatus(any()) } returns "PRISONS"
+    every { domainEventIdentitiesResolver.getNomisNumber(any()) } returns nomsId
   }
 }

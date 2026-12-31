@@ -39,6 +39,8 @@ generic-service:
     event-test-client-queue:
       TEST_CLIENT_QUEUE_NAME: "sqs_name"
       TEST_CLIENT_QUEUE_ARN: "sqs_arn"
+    dynamodb-legacy-event-output:
+      LEGACY_EVENT_TABLE_NAME: "table_name"
     event-bmadley-queue:
       BMADLEY_QUEUE_NAME: "sqs_name"
       BMADLEY_QUEUE_ARN: "sqs_arn"

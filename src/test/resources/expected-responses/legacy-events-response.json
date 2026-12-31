@@ -1,0 +1,117 @@
+{
+  "data": {
+    "events": [
+      {
+        "type": "IEP_CHANGED",
+        "id": 1,
+        "noms_id": "G2996UX",
+        "prison_id": "MKI",
+        "timestamp": "2026-11-12T18:31:21Z",
+        "iep_changed": {
+          "offender_details": {
+            "entitlement": {
+              "iep_level": {
+                "code": "STD",
+                "desc": "Standard"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "SENTENCE_INFORMATION_CHANGED",
+        "id": 1,
+        "noms_id": "G2996UX",
+        "prison_id": "MKI",
+        "timestamp": "2026-11-12T19:31:21Z",
+        "sentence_information_changed": {
+          "offender_details": {
+            "sentence_information": {
+              "reception_arrival_date_and_time": "2023-05-01",
+              "status": "ACTIVE IN",
+              "imprisonment_status": {
+                "code": "LIFE",
+                "desc": "Serving Life Imprisonment"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "NOMS_ID_CHANGED",
+        "id": 1,
+        "noms_id": "G2996UX",
+        "prison_id": "MKI",
+        "timestamp": "2026-11-12T20:31:21Z"
+      },
+      {
+        "type": "BALANCE_UPDATE",
+        "id": 1,
+        "noms_id": "G2996UX",
+        "prison_id": "MKI",
+        "timestamp": "2026-11-12T21:31:21Z",
+        "balance_update": {
+          "account": {
+            "code": "SPND",
+            "desc": "Spends"
+          },
+          "balance": 5678.0
+        }
+      },
+      {
+        "type": "BALANCE_UPDATE",
+        "id": 1,
+        "noms_id": "G2996UX",
+        "prison_id": "MKI",
+        "timestamp": "2026-11-12T21:31:21Z",
+        "balance_update": {
+          "account": {
+            "code": "REG",
+            "desc": "Private Cash"
+          },
+          "balance": 13565.0
+        }
+      },
+      {
+        "type": "BALANCE_UPDATE",
+        "id": 1,
+        "noms_id": "G2996UX",
+        "prison_id": "MKI",
+        "timestamp": "2026-11-12T21:31:21Z",
+        "balance_update": {
+          "account": {
+            "code": "SAV",
+            "desc": "Savings"
+          },
+          "balance": 12344.0
+        }
+      },
+      {
+        "type": "ALERT",
+        "id": 1,
+        "noms_id": "G2996UX",
+        "prison_id": "MKI",
+        "timestamp": "2026-11-12T22:31:21Z",
+        "alert": {
+          "offender_details": {
+            "warnings": [
+              {
+                "warning_type": {
+                  "code": "E",
+                  "desc": "Financial Exemption"
+                },
+                "warning_sub_type": {
+                  "code": "ECH",
+                  "desc": "Exempt to receive cheques"
+                },
+                "warning_date": "2026-12-09",
+                "status": "ACTIVE"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "cursor": null
+  }
+}
