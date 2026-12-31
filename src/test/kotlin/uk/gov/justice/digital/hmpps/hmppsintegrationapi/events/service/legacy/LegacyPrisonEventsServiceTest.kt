@@ -66,7 +66,7 @@ class LegacyPrisonEventsServiceTest {
   }
 
   @Test
-  fun `Should NOT save to the legacy event repository when domain event c NOT recognised`() {
+  fun `Should NOT save to the legacy event repository when domain event NOT recognised`() {
     val legacyEvent = argumentCaptor<LegacyPrisonEvent>()
     service.writeLegacyEvent(unknownEvent)
     verify(legacyOffenderEventRepository, times(0)).save(legacyEvent.capture())

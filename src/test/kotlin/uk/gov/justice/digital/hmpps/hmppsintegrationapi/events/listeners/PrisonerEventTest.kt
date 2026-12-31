@@ -13,7 +13,7 @@ class PrisonerEventTest : DomainEventsListenerTestCase() {
 
   @BeforeEach
   internal fun setupPrisonerTest() {
-    assumeIdentities(hmppsId = nomsNumber, prisonId = "MDI")
+    assumeIdentities(hmppsId = nomsNumber, prisonId = "MDI", nomsId = nomsNumber)
   }
 
   @ParameterizedTest
