@@ -18,10 +18,12 @@ data class LegacyPrisonEvent(
   @get:DynamoDbSecondarySortKey(indexNames = ["offender_event_last_updated_index"])
   var lastUpdated: Instant = Instant.now(),
   @get:DynamoDbPartitionKey
-  var pk: String = String.format("ID#%s#PRISON#%s#EVENT#%s", offenderId, prisonId, event),
+  @get:DynamoDbAttribute("pk")
+  var partitionKey: String = String.format("ID#%s#PRISON#%s#EVENT#%s", offenderId, prisonId, event),
   var additionalInformation: String? = null,
+  // Time to live attribute
   @get:DynamoDbAttribute("ttl")
-  var ttl: Long? = Instant.now().plusSeconds(86400).epochSecond,
+  var expiresAfter: Long? = Instant.now().plusSeconds(86400).epochSecond,
 )
 
 fun expiresInEpochSeconds(seconds: Long): Long = Instant.now().plusSeconds(seconds).epochSecond

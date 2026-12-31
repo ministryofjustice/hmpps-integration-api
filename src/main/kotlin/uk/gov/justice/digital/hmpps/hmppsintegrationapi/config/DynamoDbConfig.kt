@@ -22,12 +22,13 @@ class DynamoDbConfig {
   @Bean
   fun dynamoDbClient(
     @Value($$"${dynamodb.provider:aws}") provider: String,
+    @Value($$"${dynamodb.localstack-url:aws}") localStackUrl: String,
   ): DynamoDbClient =
     if (provider == "localstack") {
       DynamoDbClient
         .builder()
         .region(Region.EU_WEST_2)
-        .endpointOverride(URI.create("http://localhost:4566"))
+        .endpointOverride(URI.create(localStackUrl))
         .credentialsProvider(
           StaticCredentialsProvider.create(
             AwsBasicCredentials.create("any", "any"),

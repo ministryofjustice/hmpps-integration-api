@@ -22,6 +22,7 @@ management.endpoint:
 dynamodb:
   legacy-event-table-name: legacy_offender_event
   provider: localstack
+  localstack-url: http://localhost:4566
 
 services:
   int-api:

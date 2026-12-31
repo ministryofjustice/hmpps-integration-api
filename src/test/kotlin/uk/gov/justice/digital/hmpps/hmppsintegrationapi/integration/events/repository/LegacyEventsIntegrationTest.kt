@@ -240,7 +240,7 @@ class LegacyEventsIntegrationTest : IntegrationTestBase() {
         event = LegacyEventType.OFFENDER_DETAILS_REQUEST.name,
         lastUpdated = this.initialEventTime.plus(3, ChronoUnit.HOURS),
         additionalInformation = "",
-        ttl = expiresInEpochSeconds(2),
+        expiresAfter = expiresInEpochSeconds(2),
       )
 
     // Create 2 events
